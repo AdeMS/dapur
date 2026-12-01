@@ -366,6 +366,42 @@ Bila Anda memakai layout sendiri, salin bagian yang menampilkan placeholder-plac
 bawaan agar menu modul (misalnya [adems/dapur-dashboard](https://github.com/AdeMS/dapur-dashboard))
 tampil.
 
+### Logo, CSS, dan JS dari modul
+
+Modul atau website bisa mengganti logo navbar dan menambahkan CSS atau JS sendiri tanpa menyalin layout:
+
+| Kait | Kegunaan |
+|---|---|
+| placeholder `logo` | Isi tautan logo di kiri navbar (gambar atau teks). Bila kosong, tampil logo Dapur |
+| `$this->headLink()` | CSS tambahan, dimuat sesudah CSS inti sehingga bisa menimpanya |
+| `$this->headScript()` | JS di `<head>`, misalnya skrip kecil yang harus berjalan sebelum halaman tampil |
+| `$this->inlineScript()` | JS di akhir halaman, sesudah Bootstrap |
+
+```php
+<?php $this->placeholder('logo')->set('<img src="/asset/contoh/logo/1.0.0/logo.svg" alt="Contoh" height="40">') ?>
+<?php $this->headLink()->appendStylesheet('/asset/contoh/logo/1.0.0/gaya.css') ?>
+<?php $this->inlineScript()->appendFile('/asset/contoh/logo/1.0.0/skrip.js') ?>
+```
+
+Contohnya [Uang AdeMS](https://github.com/AdeMS/adems-uang), yang memakai logo, warna tema, dan navigasi bawahnya
+sendiri.
+
+### Identitas website: nama aplikasi dan tanda
+
+Dua pengaturan di `$config['website']` (di `config/website.php` website, atau ConfigProvider modul) mengatur identitas
+yang tampil di halaman, dibaca lewat helper `infoWebsite()`:
+
+```php
+'aplikasi' => ['nama' => 'Uang AdeMS', 'tautan' => '/'],      // catatan kaki: "Uang AdeMS adalah bagian dari Tempat AdeMS"
+'tanda'    => '/asset/contoh/logo/1.0.0/tanda.png',            // gambar tanda; false = tanpa tanda
+```
+
+- **aplikasi**: bawaannya Dapur AdeMS dengan tautan ke repo GitHub. Tautan boleh dikosongkan (nama tanpa tautan).
+- **tanda**: gambar PNG atau SVG transparan; hanya bentuknya yang dipakai, warnanya mengikuti garis gambar tempatnya
+  dipasang (mis. tanda AdeMS di gambar halaman masuk). Bawaannya `img/adems-tanda.png` milik inti.
+
+Pengaturan ini disiapkan untuk modul kustomisasi website nanti (logo, gambar, dan nama yang bisa diatur dari dashboard).
+
 ### Menu samping
 
 Bila placeholder `menu-samping` berisi item, layout menampilkan menu samping di kiri halaman:
@@ -419,6 +455,47 @@ Nilainya berasal dari `$config['website']`, yang diisi oleh paket
 [adems/dapur-multiwebsite](https://github.com/AdeMS/dapur-multiwebsite) dari `website.php`. Tanpa
 pengaturan tersebut, nilai bawaan yang dipakai. Nama tema harus sudah memiliki aturan warna di CSS
 (lihat [Mengubah warna tema](#mengubah-warna-tema)).
+
+### Format rupiah dan tanggal
+
+Dua view helper menulis uang dan tanggal dengan cara penulisan Indonesia, agar semua modul seragam:
+
+```php
+<?= $this->rupiah(125000000) ?>                         // Rp1.250.000
+<?= $this->rupiah(125000050) ?>                         // Rp1.250.000,50
+<?= $this->rupiah(-5000000) ?>                          // -Rp50.000
+<?= $this->rupiah(125000000, true) ?>                   // Rp1.250.000,00 (selalu dua angka sen)
+<?= $this->rupiah(125000000, null, false) ?>            // 1.250.000 (tanpa "Rp")
+
+<?= $this->tanggal('2026-11-27') ?>                     // 27 Nov 2026
+<?= $this->tanggal('2026-11-27', 'panjang') ?>          // 27 November 2026
+<?= $this->tanggal('2026-11-27', 'hari') ?>             // Jumat, 27 November 2026
+<?= $this->tanggal('2026-11-27', 'pendek') ?>           // 27/11/2026
+<?= $this->tanggal('2026-11-27 14:05:00', 'sedang', true) ?> // 27 Nov 2026 21.05
+```
+
+`rupiah()` menerima jumlah dalam **sen** (bilangan bulat; Rp1 = 100 sen), bukan float. Menyimpan uang
+sebagai float bisa menimbulkan salah pembulatan saat dijumlahkan (misalnya `0.1 + 0.2` di PHP tidak sama
+persis dengan `0.3`), jadi simpan uang di database sebagai bilangan bulat (kolom `BIGINT`) dalam sen.
+
+`tanggal()` menulis teks tanggal saja (`Y-m-d`, misalnya kolom `DATE`) apa adanya. Teks tanggal dan jam
+(`Y-m-d H:i:s`, misalnya kolom `DATETIME`) dianggap UTC, seperti cara Dapur menyimpan waktu, lalu diubah
+ke zona waktu tampilan. Zona waktu tampilan diatur di `config/autoload/*.local.php`:
+
+```php
+return [
+    'format' => ['zona_waktu' => 'Asia/Jakarta'],
+];
+```
+
+Tanpa pengaturan itu, dipakai `'user' => ['zona_waktu']` dari
+[adems/dapur-user](https://github.com/AdeMS/dapur-user) bila ada, lalu zona waktu bawaan PHP. Kedua
+helper tidak memakai ekstensi `intl`, jadi berjalan di semua server PHP. Di luar template, format uang bisa
+dipanggil langsung lewat `App\View\Helper\Rupiah::format()`.
+
+View helper adalah fungsi kecil yang bisa dipanggil di template lewat `$this->...()`. Helper didaftarkan di
+bagian `view_helpers` ConfigProvider; lihat
+[dokumentasi laminas-view tentang view helper](https://docs.laminas.dev/laminas-view/helpers/intro/).
 
 ## Modul Tambahan
 

@@ -8,7 +8,9 @@ $this->headMeta()->appendName('author', 'Ade M Saragih');
 // - 'menu-kanan': paling kanan, sedikit terpisah dari kelompok tombol (misalnya menu user);
 // - 'menu-samping': menu samping kiri. Bila berisi, tombol menu (hamburger) di layar kecil membukanya sebagai panel.
 // 'menu-sebelum-tema' dari Dapur 2.7 masih didukung (tampil di kiri pemilih tema), tetapi sebaiknya diganti 'menu-alat'.
+// - 'logo': isi tautan logo di kiri navbar (gambar atau teks). Bila kosong, dipakai logo Dapur.
 $menu        = $this->placeholder()->toString('menu');
+$logo        = trim($this->placeholder()->toString('logo'));
 $menuSamping = trim($this->placeholder()->toString('menu-samping'));
 $menuKanan   = trim($this->placeholder()->toString('menu-kanan'));
 ?>
@@ -39,13 +41,26 @@ $aset = function (string $nama, string $file, string $cadangan): string {
         <link href="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap', 'css/bootstrap.min.css', '/asset/bootstrap/css/bootstrap.min.css')) ?>" rel="stylesheet">
         <link href="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap-icons', 'bootstrap-icons.min.css', '/asset/bootstrap/font/bootstrap-icons.min.css')) ?>" rel="stylesheet">
         <link href="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'css/style.css', '/asset/dapur/css/style.css')) ?>" rel="stylesheet">
+<?php
+// CSS dan JS tambahan dari modul ($this->headLink()->appendStylesheet(...), $this->headScript()->appendFile(...)),
+// sesudah CSS inti agar bisa menimpanya. JS di akhir halaman lewat $this->inlineScript().
+?>
+<?= $this->headLink()->setIndent(str_repeat(' ', 8)) ?>
+
+<?= $this->headScript()->setIndent(8) ?>
+
     </head>
     <body class="d-flex flex-column h-100">
         <header>
             <nav class="navbar navbar-expand-lg fixed-top dapur-bingkai">
                 <div class="container-fluid">
                     <a class="navbar-brand py-0" href="/">
+<?php if ($logo !== '') : ?>
+                        <?= $logo ?>
+
+<?php else : ?>
                         <img src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'img/brand-logo.png', '/asset/dapur/img/brand-logo.png')) ?>" alt="Dapur AdeMS" height="40" />
+<?php endif ?>
                     </a>
                     <!--
                         Kelompok tombol (pemilih tema + placeholder 'menu-alat'), lalu placeholder 'menu-kanan':
@@ -131,12 +146,18 @@ $aset = function (string $nama, string $file, string $cadangan): string {
         <footer class="footer mt-auto py-3 dapur-bingkai">
             <div class="container d-flex flex-column gap-1 text-body-secondary">
                 <span>&copy; 2000-<?= date('Y') ?> Ade M Saragih (<a href="https://www.adems.id/" class="fw-bold text-decoration-none">AdeMS</a>).</span>
-                <span class="small"><a href="https://github.com/AdeMS/dapur" class="text-decoration-none">Dapur AdeMS</a> adalah bagian dari <a href="https://www.adems.id/" class="text-decoration-none">Tempat AdeMS</a>, tempat Ade M Saragih untuk bermain dan belajar.</span>
+<?php
+// Nama aplikasi di catatan kaki: $config['website']['aplikasi'] (bawaan Dapur AdeMS), lihat helper infoWebsite().
+$aplikasi = method_exists($this->infoWebsite(), 'aplikasi') ? $this->infoWebsite()->aplikasi() : ['nama' => 'Dapur AdeMS', 'tautan' => 'https://github.com/AdeMS/dapur'];
+?>
+                <span class="small"><?php if ($aplikasi['tautan'] !== null) : ?><a href="<?= $this->escapeHtmlAttr($aplikasi['tautan']) ?>" class="text-decoration-none"><?= $this->escapeHtml($aplikasi['nama']) ?></a><?php else : ?><?= $this->escapeHtml($aplikasi['nama']) ?><?php endif ?> adalah bagian dari <a href="https://www.adems.id/" class="text-decoration-none">Tempat AdeMS</a>, tempat Ade M Saragih untuk bermain dan belajar.</span>
             </div>
         </footer>
         <script src="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap', 'js/bootstrap.bundle.min.js', '/asset/bootstrap/js/bootstrap.bundle.min.js')) ?>"></script>
 <?php if ($menuSamping !== '') : ?>
         <script src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'js/samping.js', '/asset/dapur/js/samping.js')) ?>"></script>
 <?php endif ?>
+<?= $this->inlineScript()->setIndent(8) ?>
+
     </body>
 </html>

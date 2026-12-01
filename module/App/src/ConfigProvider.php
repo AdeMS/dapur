@@ -20,9 +20,13 @@ final class ConfigProvider
         return [
             'aliases'   => [
                 'infoWebsite' => View\Helper\InfoWebsite::class,
+                'rupiah'      => View\Helper\Rupiah::class,
+                'tanggal'     => View\Helper\Tanggal::class,
             ],
             'factories' => [
                 View\Helper\InfoWebsite::class => View\Helper\InfoWebsiteFactory::class,
+                View\Helper\Tanggal::class     => View\Helper\TanggalFactory::class,
+                View\Helper\Rupiah::class      => \Laminas\ServiceManager\Factory\InvokableFactory::class,
             ],
         ];
     }

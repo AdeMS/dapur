@@ -5,11 +5,21 @@ declare(strict_types=1);
 namespace App\View\Helper;
 
 /**
- * Judul dan tema website yang sedang dilayani, untuk dipakai di layout:
+ * Judul, tema, dan identitas website yang sedang dilayani, untuk dipakai di layout dan template:
  *
  *     $this->infoWebsite()->judul()
  *     $this->infoWebsite()->host()
  *     $this->infoWebsite()->tema()
+ *     $this->infoWebsite()->aplikasi()   // ['nama' => 'Dapur AdeMS', 'tautan' => 'https://github.com/AdeMS/dapur']
+ *     $this->infoWebsite()->tanda()      // alamat gambar tanda (logo), null = bawaan inti, false = tanpa tanda
+ *
+ * Pengaturan di $config['website'] (website.php, atau ConfigProvider modul seperti Uang AdeMS):
+ *
+ *     'aplikasi' => ['nama' => 'Uang AdeMS', 'tautan' => '/'],  // nama di catatan kaki "... adalah bagian dari ..."
+ *     'tanda'    => '/asset/contoh/logo/1.0.0/tanda.png',        // atau false untuk menyembunyikan tanda
+ *
+ * Tanda adalah gambar PNG/SVG transparan (hanya bentuknya yang dipakai): template mewarnainya mengikuti warna garis
+ * gambar, mis. tanda AdeMS di gambar halaman masuk.
  *
  * Nilainya dari $config['website'] (diisi paket multi-website dari website.php).
  * Tanpa pengaturan tersebut, nilai bawaan Dapur AdeMS yang dipakai.
@@ -18,6 +28,9 @@ final class InfoWebsite
 {
     private const JUDUL_BAWAAN = 'Dapur AdeMS';
     private const TEMA_BAWAAN  = 'dapur';
+
+    /** Aplikasi bawaan di catatan kaki. */
+    public const APLIKASI_BAWAAN = ['nama' => 'Dapur AdeMS', 'tautan' => 'https://github.com/AdeMS/dapur'];
 
     /** @param array<string, mixed> $website isi $config['website'] */
     public function __construct(
@@ -51,5 +64,40 @@ final class InfoWebsite
         $tema = $this->website['tema'] ?? null;
 
         return is_string($tema) && preg_match('/^[a-z0-9-]+$/', $tema) === 1 ? $tema : self::TEMA_BAWAAN;
+    }
+
+    /**
+     * Nama dan tautan aplikasi untuk catatan kaki. Tautan boleh null (nama tanpa tautan); hanya alamat http(s) atau
+     * alamat di website ini (diawali /) yang diterima.
+     *
+     * @return array{nama: string, tautan: ?string}
+     */
+    public function aplikasi(): array
+    {
+        $a = is_array($this->website['aplikasi'] ?? null) ? $this->website['aplikasi'] : [];
+        if (! is_string($a['nama'] ?? null) || trim($a['nama']) === '') {
+            return self::APLIKASI_BAWAAN;
+        }
+
+        $tautan = $a['tautan'] ?? null;
+
+        return [
+            'nama'   => trim($a['nama']),
+            'tautan' => is_string($tautan) && preg_match('#^(https?://|/)#', $tautan) === 1 ? $tautan : null,
+        ];
+    }
+
+    /**
+     * Gambar tanda (logo) yang diwarnai template: alamat dari pengaturan, null bila memakai tanda bawaan inti
+     * (adems/dapur img/adems-tanda.png), atau false bila website tidak memakai tanda.
+     */
+    public function tanda(): string|false|null
+    {
+        $tanda = $this->website['tanda'] ?? null;
+        if ($tanda === false) {
+            return false;
+        }
+
+        return is_string($tanda) && preg_match('#^(https?://|/)#', $tanda) === 1 ? $tanda : null;
     }
 }

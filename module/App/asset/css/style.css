@@ -161,6 +161,12 @@
     filter: brightness(0.6) saturate(1.3);
 }
 
+/* Tabel bergulir (.table-responsive) menjadi acuan posisi isinya. Tanpa ini, elemen ber-posisi absolute di dalam tabel
+   (mis. teks .visually-hidden di judul kolom) lolos dari wadah bergulir dan melebarkan seluruh halaman di HP. */
+.table-responsive {
+    position: relative;
+}
+
 /* X-Small devices (portrait phones, kurang dari 576px) */
 
 /**

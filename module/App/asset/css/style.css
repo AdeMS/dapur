@@ -487,12 +487,21 @@ a:hover {
         margin-right: -0.5rem;
     }
 
-    /* Menu samping: panel melayang di kiri yang tetap terlihat saat halaman digulir */
+    /* Menu samping: panel melayang di kiri yang tetap terlihat saat halaman digulir. Tingginya dibatasi layar, jadi
+       menu yang lebih panjang dari layar bisa digulir sendiri (item paling bawah tetap terjangkau tanpa menggulir
+       halaman sampai habis). */
     .dapur-samping-kolom {
         flex: 0 0 15rem;
         position: sticky;
         top: 5rem;
         margin-top: 1.5rem;
+        max-height: calc(100dvh - 6rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        /* Bilah gulir ikut warna tautan tema (hijau Dapur; modul seperti Uang menimpa --bs-link-color). */
+        scrollbar-color: rgba(var(--bs-link-color-rgb), .55) transparent;
+        border-radius: .75rem;
     }
     .dapur-samping {
         width: 100%;

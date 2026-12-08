@@ -250,7 +250,15 @@ php dapur clear-config-cache
 php dapur cek-database
 php dapur log-error           # kesalahan terakhir; lihat bagian Log Error
 php dapur pasang              # membuat/memperbarui tabel modul; lihat bagian Memasang tabel modul
+php dapur periksa             # memeriksa izin berkas/folder, PHP, database, dan kebutuhan modul
 ```
+
+`php dapur periksa` (dengan adems/dapur-database 1.2) hanya membaca dan menampilkan masalah beserta perintah
+perbaikannya, misalnya berkas `config/autoload/*.local.php` yang tidak bisa dibaca web server atau folder `data/log`
+yang tidak bisa ditulis. Tambahkan `--semua` untuk inti dan semua website, `--gagal` untuk hanya melihat masalah.
+**Jalankan sebelum menghapus cache konfigurasi di server**: satu berkas pengaturan yang tidak terbaca web server
+membuat semua halaman gagal begitu cache dibuat ulang. Penjelasan lengkap ada di README
+[adems/dapur-database](https://github.com/AdeMS/dapur-database#memeriksa-server-php-dapur-periksa).
 
 Bila paket [adems/dapur-multiwebsite](https://github.com/AdeMS/dapur-multiwebsite) terpasang, perintah
 websitenya tersedia di sini juga, misalnya `php dapur buat-website contoh.com`.

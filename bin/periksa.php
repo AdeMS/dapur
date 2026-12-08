@@ -44,8 +44,19 @@ if (in_array('--semua', $opsi, true)) {
             echo "\n" . str_repeat('-', 60) . "\n\n";
         }
         $perintah = array_merge([PHP_BINARY, 'dapur', 'periksa'], $host === null ? [] : ['--website=' . $host], $lain);
-        $proses   = proc_open($perintah, [STDIN, STDOUT, STDERR], $pipa);
-        $kode     = max($kode, is_resource($proses) ? proc_close($proses) : PerintahPeriksa::KELUAR_GAGAL);
+        // Ke terminal: keluaran anak langsung tampil (dan tetap berwarna). Ke berkas: diteruskan lewat pipa, karena
+        // anak yang menulis langsung ke berkas memakai posisinya sendiri dan menimpa keluaran sebelumnya.
+        $keTerminal = function_exists('stream_isatty') && @stream_isatty(STDOUT);
+        $proses     = proc_open($perintah, [STDIN, $keTerminal ? STDOUT : ['pipe', 'w'], STDERR], $pipa);
+        if (! is_resource($proses)) {
+            $kode = PerintahPeriksa::KELUAR_GAGAL;
+            continue;
+        }
+        if (! $keTerminal) {
+            echo stream_get_contents($pipa[1]); // lewat echo, sama dengan pemisah di atas
+            fclose($pipa[1]);
+        }
+        $kode = max($kode, proc_close($proses));
     }
     exit($kode);
 }

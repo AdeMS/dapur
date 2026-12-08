@@ -22,11 +22,13 @@ final class ConfigProvider
                 'infoWebsite' => View\Helper\InfoWebsite::class,
                 'rupiah'      => View\Helper\Rupiah::class,
                 'tanggal'     => View\Helper\Tanggal::class,
+                'uang'        => View\Helper\Uang::class,
             ],
             'factories' => [
                 View\Helper\InfoWebsite::class => View\Helper\InfoWebsiteFactory::class,
                 View\Helper\Tanggal::class     => View\Helper\TanggalFactory::class,
                 View\Helper\Rupiah::class      => \Laminas\ServiceManager\Factory\InvokableFactory::class,
+                View\Helper\Uang::class        => View\Helper\UangFactory::class,
             ],
         ];
     }
@@ -43,6 +45,11 @@ final class ConfigProvider
 
                 // Koneksi database (lihat config/autoload/database.local.php.dist)
                 \Laminas\Db\Adapter\AdapterInterface::class => Db\AdapterFactory::class,
+
+                // Format jam 24/12 untuk permintaan ini (helper tanggal(); diganti pilihan akun oleh adems/dapur-user)
+                Format\FormatJam::class => Format\FormatJamFactory::class,
+                // Mata uang aktif untuk helper uang() (bawaan rupiah; diganti modul, mis. mata uang buku Uang AdeMS)
+                Format\MataUangTampil::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
 
                 // Log error (lihat App\Error\LogErrorFactory)
                 Error\LogError::class => Error\LogErrorFactory::class,

@@ -7,6 +7,9 @@ composer.lock
 # Konfigurasi lokal (berisi password database, dll.)
 /config/autoload/local.php
 /config/autoload/*.local.php
+# Cadangan pengaturan lokal, mis. database.local.php.mariadb (contoh *.local.php.dist tetap dilacak)
+/config/autoload/*.local.php.*
+!/config/autoload/*.local.php.dist
 
 # Daftar modul tambahan per instalasi
 /config/modul.local.php
@@ -18,6 +21,13 @@ composer.lock
 
 # Log error (folder dibuat web server dengan izin 2770 saat kesalahan pertama terjadi)
 /data/log/
+
+# Data unggahan dan buatan modul (per instalasi, ditulis web server): foto lama dapur-user, aset (dapur-asset),
+# berkas (dapur-berkas), dan email cara 'file' (dapur-email)
+/data/upload/
+/data/asset/
+/data/berkas/
+/data/email/
 
 # Mode development (dibuat oleh `composer development-enable`)
 /config/development.config.php

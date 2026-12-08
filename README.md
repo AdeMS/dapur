@@ -60,7 +60,8 @@ menambahkan halaman Anda sendiri.
    ```
 
    > **Lewat modul aset:** bila modul [adems/dapur-asset](https://github.com/AdeMS/dapur-asset) 1.1 ke atas
-   > (ikut bersama Dashboard 2.9) dicantumkan di `config/modul.local.php`, semuanya dilayani lewat PHP:
+   > aktif lewat `config/modul.local.php`, semuanya dilayani lewat PHP. Modul aset aktif bila dicantumkan langsung,
+   > atau bila terbawa modul lain yang dicantumkan di sana (Dashboard 2.9 ke atas sudah menyertakannya):
    >
    > - Bootstrap langsung dari paket Composer di `/asset/twbs/bootstrap/<versi>/...`, sehingga versinya bisa
    >   dipilih per website di halaman **Aset** dashboard;
@@ -74,6 +75,7 @@ menambahkan halaman Anda sendiri.
    > `/asset/bootstrap/...`, `/asset/dapur/...`, dan `/asset/adems/img/favicon.ico` tetap dilayani sampai Dapur 3.0.
    > Tanpa modul itu, Bootstrap disalin ke `public/asset/bootstrap` dan `module/App/asset` ke `public/asset/dapur`
    > seperti biasa. Ubahlah file di `module/App/asset`, bukan salinannya: salinan ditimpa setiap `composer update`.
+   > Kedua folder salinan itu diabaikan Git (`.gitignore`), jadi tidak muncul sebagai file baru di `git status`.
    >
    > Folder `public/asset` sendiri selalu ada (berisi `.gitkeep`), walaupun kosong. Website mode folder domain buatan
    > `buat-website` ([adems/dapur-multiwebsite](https://github.com/AdeMS/dapur-multiwebsite)) punya symlink

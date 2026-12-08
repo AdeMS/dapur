@@ -8,6 +8,7 @@
  *   php dapur cek-database
  *   php dapur log-error [<kode>]
  *   php dapur pasang             (dengan paket adems/dapur-database)
+ *   php dapur periksa            (dengan paket adems/dapur-database 1.2)
  *
  * Lewat Composer juga bisa, tetapi opsi hanya terbaca bila ditulis setelah `--`:
  *
@@ -59,6 +60,10 @@ switch ($perintah) {
         require 'bin/pasang.php';
         exit(0);
 
+    case 'periksa':
+        require 'bin/periksa.php';
+        exit(0);
+
     case '':
         $kode = 0;
         break;
@@ -81,6 +86,8 @@ echo <<<BANTUAN
 
       pasang [<modul>] [--periksa] [--ya]
                                      Membuat dan memperbarui tabel database semua modul
+      periksa [--semua] [--gagal]    Memeriksa izin berkas dan folder, PHP, database, dan kebutuhan
+                                     modul agar website bisa berjalan (hanya membaca)
 
     Dengan paket adems/dapur-multiwebsite:
 

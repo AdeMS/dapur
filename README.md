@@ -137,7 +137,8 @@ dapur/
 │   │   ├── app/                     ← cache data aplikasi
 │   │   └── config-cache.php         ← cache konfigurasi
 │   ├── database/                    ← file database SQLite (isinya tidak masuk Git)
-│   └── log/error.log                ← log error (dibuat otomatis, tidak masuk Git)
+│   ├── log/error.log                ← log error (dibuat otomatis, tidak masuk Git)
+│   └── asset/, berkas/, upload/     ← data modul aset, berkas, dan foto lama (bila dipasang, tidak masuk Git)
 ├── module/
 │   └── App/                         ← modul bawaan Dapur AdeMS
 │       ├── asset/                   ← file tampilan inti (aset adems/dapur), di luar public/

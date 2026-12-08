@@ -4,7 +4,8 @@
  * Menyiapkan aset layout (dijalankan otomatis sesudah composer install/update):
  * Bootstrap, Bootstrap Icons, dan file inti Dapur di module/App/asset (CSS, JS, gambar).
  *
- * - Bila modul aset (adems/dapur-asset 1.1 ke atas) aktif di config/modul.local.php: semuanya dilayani lewat PHP
+ * - Bila modul aset (adems/dapur-asset 1.1 ke atas) aktif lewat config/modul.local.php, baik tertulis langsung maupun
+ *   terbawa modul lain (mis. dashboard 2.9 ke atas yang menyertakan konfigurasi modul aset): semuanya dilayani lewat PHP
  *   (/asset/twbs/bootstrap/<versi>/..., /asset/adems/dapur/...), jadi salinan di public/asset tidak diperlukan dan
  *   dihapus.
  * - Selain itu: vendor/twbs/bootstrap/dist dan vendor/twbs/bootstrap-icons/font disalin ke public/asset/bootstrap, dan
@@ -91,14 +92,42 @@ $hapusSalinan = static function (string $asal, string $tujuan) use (&$hapusSalin
     return $sisa;
 };
 
-try {
-    $modul = is_file('config/modul.local.php') ? include 'config/modul.local.php' : [];
-    $aktif = is_array($modul) && in_array(MODUL_ASET, $modul, true);
+// Modul aset dianggap aktif bila salah satu modul di config/modul.local.php tertulis sebagai modul aset, atau
+// konfigurasinya mendaftarkan helper aset() (modul aset terbawa modul lain, mis. dashboard). Modul yang gagal dijalankan
+// dilewati.
+$modulAsetAktif = static function (array $modul): bool {
+    foreach ($modul as $kelas) {
+        if ($kelas === MODUL_ASET) {
+            return true;
+        }
 
-    // Modul aset 1.0 belum mengenal aset inti adems/dapur: file inti tetap disalin agar layout tidak kehilangan CSS-nya.
+        if (! is_string($kelas) || ! class_exists($kelas)) {
+            continue;
+        }
+
+        try {
+            $config = (new $kelas())();
+        } catch (Throwable) {
+            continue;
+        }
+
+        if (is_array($config) && isset($config['view_helpers']['aliases']['aset'])) {
+            return true;
+        }
+    }
+
+    return false;
+};
+
+try {
     if (is_file('vendor/autoload.php')) {
         require 'vendor/autoload.php';
     }
+
+    $modul = is_file('config/modul.local.php') ? include 'config/modul.local.php' : [];
+    $aktif = is_array($modul) && $modulAsetAktif($modul);
+
+    // Modul aset 1.0 belum mengenal aset inti adems/dapur: file inti tetap disalin agar layout tidak kehilangan CSS-nya.
     $kenalInti = $aktif && defined(ASET_INTI);
 
     if ($aktif) {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\View\Helper;
 
+use App\Format\FormatJam;
 use DateTimeZone;
 use Psr\Container\ContainerInterface;
 use Throwable;
@@ -23,6 +24,6 @@ final class TanggalFactory
             $zona = new DateTimeZone(date_default_timezone_get());
         }
 
-        return new Tanggal($zona);
+        return new Tanggal($zona, $container->has(FormatJam::class) ? $container->get(FormatJam::class) : new FormatJam());
     }
 }

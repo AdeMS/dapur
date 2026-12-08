@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\View\Helper;
 
+use App\Format\FormatJam;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
@@ -17,6 +18,7 @@ use DateTimeZone;
  *     <?= $this->tanggal('2026-11-27', 'pendek') ?>           27/11/2026
  *     <?= $this->tanggal('2026-11-27 14:05:00', 'sedang', true) ?>  27 Nov 2026 21.05
  *     <?= $this->tanggal()->bulan(11) ?>                     November
+ *     <?= $this->tanggal()->jam('14:05:00') ?>                14.05 (atau 2.05 PM)
  *
  * Teks tanggal saja ('Y-m-d', mis. kolom DATE) ditulis apa adanya. Teks tanggal + jam ('Y-m-d H:i:s', mis. kolom
  * DATETIME) dianggap UTC, seperti cara Dapur menyimpan waktu di database, lalu diubah ke zona waktu tampilan.
@@ -24,7 +26,8 @@ use DateTimeZone;
  *
  * Zona waktu tampilan: 'format' => ['zona_waktu' => 'Asia/Jakarta'] di konfigurasi; tanpa itu 'user' =>
  * ['zona_waktu'] (adems/dapur-user), lalu zona waktu bawaan PHP. Jam ditulis dengan titik (21.05), sesuai
- * penulisan jam di Indonesia. Hasilnya teks biasa tanpa HTML, aman dicetak langsung.
+ * penulisan jam di Indonesia, atau 12 jam (9.05 PM) bila dipilih: 'format' => ['jam' => '12'] di konfigurasi, atau
+ * pilihan akun di adems/dapur-user (App\Format\FormatJam). Hasilnya teks biasa tanpa HTML, aman dicetak langsung.
  */
 final class Tanggal
 {
@@ -44,6 +47,7 @@ final class Tanggal
 
     public function __construct(
         private readonly DateTimeZone $zona = new DateTimeZone('UTC'),
+        private readonly FormatJam $formatJam = new FormatJam(),
     ) {
     }
 
@@ -76,7 +80,32 @@ final class Tanggal
             'hari'    => self::HARI[(int) $waktu->format('N')] . ", {$hari} " . self::BULAN[$bulan] . " {$tahun}",
         };
 
-        return $jam ? $teks . ' ' . $waktu->format('H.i') : $teks;
+        return $jam ? $teks . ' ' . $this->formatJam->tulis($waktu) : $teks;
+    }
+
+    /**
+     * Jam saja, mengikuti pilihan 24/12 jam. Teks 'H:i' atau 'H:i:s' (mis. kolom TIME) ditulis apa adanya tanpa
+     * mengubah zona waktu; teks tanggal + jam (UTC) dan objek waktu diubah ke zona waktu tampilan. Detik hanya
+     * ditulis bila $detik true dan bukan nol. Null atau teks kosong menghasilkan teks kosong.
+     */
+    public function jam(DateTimeInterface|string|null $nilai, bool $detik = false): string
+    {
+        if (is_string($nilai) && preg_match('/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/', trim($nilai), $m) === 1) {
+            $waktu = (new DateTimeImmutable('2000-01-01', $this->zona))->setTime((int) $m[1], (int) $m[2], (int) ($m[3] ?? 0));
+        } else {
+            $waktu = $this->baca($nilai, true);
+            if ($waktu === null) {
+                return '';
+            }
+        }
+
+        return $this->formatJam->tulis($waktu, $detik && $waktu->format('s') !== '00');
+    }
+
+    /** '24' atau '12', untuk template yang menulis jamnya sendiri. */
+    public function formatJam(): string
+    {
+        return $this->formatJam->format();
     }
 
     /** Nama bulan (1-12), mis. untuk judul laporan bulanan. */

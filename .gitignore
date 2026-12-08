@@ -21,3 +21,8 @@ composer.lock
 
 # Mode development (dibuat oleh `composer development-enable`)
 /config/development.config.php
+
+# Salinan aset buatan `composer setup-bootstrap` (dari vendor/twbs dan module/App/asset); tidak dipakai bila modul aset
+# aktif. Folder public/asset sendiri tetap dilacak lewat .gitkeep.
+/public/asset/bootstrap/
+/public/asset/dapur/

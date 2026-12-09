@@ -25,7 +25,7 @@ $menuKanan   = trim($this->placeholder()->toString('menu-kanan'));
         <?= $this->headTitle() ?>
 
 <?php
-// Alamat Bootstrap dan file inti (adems/dapur: CSS, JS, gambar): lewat helper aset() bila modul adems/dapur-asset
+// Alamat Bootstrap dan file inti (adems/dapur: CSS, JS, gambar): lewat helper aset() bila modul adems/dapur-aset
 // terpasang (dilayani PHP; alamat ikut berubah saat versi atau isi file berubah), selain itu salinan di public/asset/
 // yang dibuat bin/setup-bootstrap.php.
 $aset = function (string $nama, string $file, string $cadangan): string {

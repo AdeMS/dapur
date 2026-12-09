@@ -26,7 +26,7 @@ $menuKanan   = trim($this->placeholder()->toString('menu-kanan'));
 
 <?php
 // Alamat Bootstrap dan file inti (adems/dapur: CSS, JS, gambar): lewat helper aset() bila modul adems/dapur-aset
-// terpasang (dilayani PHP; alamat ikut berubah saat versi atau isi file berubah), selain itu salinan di public/asset/
+// terpasang (dilayani PHP; alamat ikut berubah saat versi atau isi file berubah), selain itu salinan di public/aset/
 // yang dibuat bin/setup-bootstrap.php.
 $aset = function (string $nama, string $file, string $cadangan): string {
     try {
@@ -36,11 +36,11 @@ $aset = function (string $nama, string $file, string $cadangan): string {
     }
 };
 ?>
-        <script src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'js/tema.js', '/asset/dapur/js/tema.js')) ?>"></script>
-        <link href="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'img/favicon.ico', '/asset/dapur/img/favicon.ico')) ?>" rel="shortcut icon" />
-        <link href="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap', 'css/bootstrap.min.css', '/asset/bootstrap/css/bootstrap.min.css')) ?>" rel="stylesheet">
-        <link href="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap-icons', 'bootstrap-icons.min.css', '/asset/bootstrap/font/bootstrap-icons.min.css')) ?>" rel="stylesheet">
-        <link href="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'css/style.css', '/asset/dapur/css/style.css')) ?>" rel="stylesheet">
+        <script src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'js/tema.js', '/aset/dapur/js/tema.js')) ?>"></script>
+        <link href="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'img/favicon.ico', '/aset/dapur/img/favicon.ico')) ?>" rel="shortcut icon" />
+        <link href="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap', 'css/bootstrap.min.css', '/aset/bootstrap/css/bootstrap.min.css')) ?>" rel="stylesheet">
+        <link href="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap-icons', 'bootstrap-icons.min.css', '/aset/bootstrap/font/bootstrap-icons.min.css')) ?>" rel="stylesheet">
+        <link href="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'css/style.css', '/aset/dapur/css/style.css')) ?>" rel="stylesheet">
 <?php
 // CSS dan JS tambahan dari modul ($this->headLink()->appendStylesheet(...), $this->headScript()->appendFile(...)),
 // sesudah CSS inti agar bisa menimpanya. JS di akhir halaman lewat $this->inlineScript().
@@ -59,7 +59,7 @@ $aset = function (string $nama, string $file, string $cadangan): string {
                         <?= $logo ?>
 
 <?php else : ?>
-                        <img src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'img/brand-logo.png', '/asset/dapur/img/brand-logo.png')) ?>" alt="Dapur AdeMS" height="40" />
+                        <img src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'img/brand-logo.png', '/aset/dapur/img/brand-logo.png')) ?>" alt="Dapur AdeMS" height="40" />
 <?php endif ?>
                     </a>
                     <!--
@@ -144,19 +144,20 @@ $aset = function (string $nama, string $file, string $cadangan): string {
 <?php endif ?>
         </main>
         <footer class="footer mt-auto py-3 dapur-bingkai">
-            <div class="container d-flex flex-column flex-sm-row gap-2 justify-content-between text-body-secondary">
-                <div class="d-flex flex-column gap-1">
-                <span>&copy; 2000-<?= date('Y') ?> Ade M Saragih (<a href="https://www.adems.id/" class="fw-bold text-decoration-none">AdeMS</a>).</span>
+            <div class="container d-flex gap-2 justify-content-between align-items-center text-body-secondary">
 <?php
 // Nama aplikasi di catatan kaki: $config['website']['aplikasi'] (bawaan Dapur AdeMS), lihat helper infoWebsite().
 $aplikasi = method_exists($this->infoWebsite(), 'aplikasi') ? $this->infoWebsite()->aplikasi() : ['nama' => 'Dapur AdeMS', 'tautan' => 'https://github.com/AdeMS/dapur'];
 // Tautan donasi: $config['website']['donasi'], bawaannya tidak ada.
 $donasi = method_exists($this->infoWebsite(), 'donasi') ? $this->infoWebsite()->donasi() : [];
 ?>
-                <span class="small"><?php if ($aplikasi['tautan'] !== null) : ?><a href="<?= $this->escapeHtmlAttr($aplikasi['tautan']) ?>" class="text-decoration-none"><?= $this->escapeHtml($aplikasi['nama']) ?></a><?php else : ?><?= $this->escapeHtml($aplikasi['nama']) ?><?php endif ?> adalah bagian dari <a href="https://www.adems.id/" class="text-decoration-none">Tempat AdeMS</a>, tempat Ade M Saragih untuk bermain dan belajar.</span>
+                <?php // Tiap baris hanya satu baris: yang tidak muat dipotong "…"; mengetuk teks yang terpotong membuka teks lengkapnya. ?>
+                <div class="dapur-kaki-teks d-flex flex-column gap-1">
+                    <span class="text-truncate" data-kaki-baris>&copy; 2000-<?= date('Y') ?> Ade M Saragih (<a href="https://www.adems.id/" class="fw-bold text-decoration-none">AdeMS</a>).</span>
+                    <span class="small text-truncate" data-kaki-baris><?php if ($aplikasi['tautan'] !== null) : ?><a href="<?= $this->escapeHtmlAttr($aplikasi['tautan']) ?>" class="text-decoration-none"><?= $this->escapeHtml($aplikasi['nama']) ?></a><?php else : ?><?= $this->escapeHtml($aplikasi['nama']) ?><?php endif ?> adalah bagian dari <a href="https://www.adems.id/" class="text-decoration-none">Tempat AdeMS</a>, tempat Ade M Saragih untuk bermain dan belajar.</span>
                 </div>
 <?php if ($donasi !== []) : ?>
-                <div class="d-flex flex-column gap-1 align-items-end text-end small flex-shrink-0">
+                <div class="d-flex flex-column gap-1 align-items-end text-end small flex-shrink-0 ps-3">
 <?php foreach ($donasi as $d) : ?>
                     <a href="<?= $this->escapeHtmlAttr($d['url']) ?>" class="text-decoration-none text-nowrap" rel="noopener"><i class="bi bi-<?= $this->escapeHtmlAttr($d['ikon']) ?>" aria-hidden="true"></i> <?= $this->escapeHtml($d['teks']) ?></a>
 <?php endforeach ?>
@@ -164,9 +165,56 @@ $donasi = method_exists($this->infoWebsite(), 'donasi') ? $this->infoWebsite()->
 <?php endif ?>
             </div>
         </footer>
-        <script src="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap', 'js/bootstrap.bundle.min.js', '/asset/bootstrap/js/bootstrap.bundle.min.js')) ?>"></script>
+        <script src="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap', 'js/bootstrap.bundle.min.js', '/aset/bootstrap/js/bootstrap.bundle.min.js')) ?>"></script>
+        <script>
+        // Catatan kaki: bila ada baris yang terpotong, mengetuk teksnya (termasuk tautannya) membuka teks lengkap;
+        // tautan tetap bisa dibuka dari dalam popup. Bila semua muat, tautan bekerja seperti biasa.
+        (function () {
+            var teks = document.querySelector('.dapur-kaki-teks');
+            var baris = teks ? teks.querySelectorAll('[data-kaki-baris]') : [];
+            if (!baris.length || !window.bootstrap || !bootstrap.Popover) { return; }
+            var terpotong = false;
+            var popup = new bootstrap.Popover(teks, {
+                html: true, trigger: 'manual', placement: 'top', customClass: 'dapur-kaki-popup',
+                content: function () {
+                    return Array.prototype.map.call(baris, function (b, i) {
+                        return '<p class="' + (i === baris.length - 1 ? 'mb-0' : 'mb-1') + '">' + b.innerHTML + '</p>';
+                    }).join('');
+                }
+            });
+            function ukur() {
+                terpotong = Array.prototype.some.call(baris, function (b) { return b.scrollWidth > b.clientWidth + 1; });
+                teks.classList.toggle('dapur-kaki-terpotong', terpotong);
+                if (terpotong) {
+                    teks.setAttribute('role', 'button');
+                    teks.setAttribute('tabindex', '0');
+                    teks.setAttribute('aria-label', 'Baca keterangan lengkap');
+                } else {
+                    teks.removeAttribute('role');
+                    teks.removeAttribute('tabindex');
+                    teks.removeAttribute('aria-label');
+                    popup.hide();
+                }
+            }
+            teks.addEventListener('click', function (e) {
+                if (!terpotong) { return; }
+                e.preventDefault();
+                popup.toggle();
+            });
+            teks.addEventListener('keydown', function (e) {
+                if (terpotong && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); popup.toggle(); }
+            });
+            document.addEventListener('click', function (e) {
+                if (!teks.contains(e.target) && !(e.target.closest && e.target.closest('.dapur-kaki-popup'))) { popup.hide(); }
+            });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { popup.hide(); } });
+            ukur();
+            window.addEventListener('resize', ukur);
+            if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ukur); }
+        })();
+        </script>
 <?php if ($menuSamping !== '') : ?>
-        <script src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'js/samping.js', '/asset/dapur/js/samping.js')) ?>"></script>
+        <script src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'js/samping.js', '/aset/dapur/js/samping.js')) ?>"></script>
 <?php endif ?>
 <?= $this->inlineScript()->setIndent(8) ?>
 

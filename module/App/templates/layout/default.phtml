@@ -144,13 +144,24 @@ $aset = function (string $nama, string $file, string $cadangan): string {
 <?php endif ?>
         </main>
         <footer class="footer mt-auto py-3 dapur-bingkai">
-            <div class="container d-flex flex-column gap-1 text-body-secondary">
+            <div class="container d-flex flex-column flex-sm-row gap-2 justify-content-between text-body-secondary">
+                <div class="d-flex flex-column gap-1">
                 <span>&copy; 2000-<?= date('Y') ?> Ade M Saragih (<a href="https://www.adems.id/" class="fw-bold text-decoration-none">AdeMS</a>).</span>
 <?php
 // Nama aplikasi di catatan kaki: $config['website']['aplikasi'] (bawaan Dapur AdeMS), lihat helper infoWebsite().
 $aplikasi = method_exists($this->infoWebsite(), 'aplikasi') ? $this->infoWebsite()->aplikasi() : ['nama' => 'Dapur AdeMS', 'tautan' => 'https://github.com/AdeMS/dapur'];
+// Tautan donasi: $config['website']['donasi'], bawaannya tidak ada.
+$donasi = method_exists($this->infoWebsite(), 'donasi') ? $this->infoWebsite()->donasi() : [];
 ?>
                 <span class="small"><?php if ($aplikasi['tautan'] !== null) : ?><a href="<?= $this->escapeHtmlAttr($aplikasi['tautan']) ?>" class="text-decoration-none"><?= $this->escapeHtml($aplikasi['nama']) ?></a><?php else : ?><?= $this->escapeHtml($aplikasi['nama']) ?><?php endif ?> adalah bagian dari <a href="https://www.adems.id/" class="text-decoration-none">Tempat AdeMS</a>, tempat Ade M Saragih untuk bermain dan belajar.</span>
+                </div>
+<?php if ($donasi !== []) : ?>
+                <div class="d-flex flex-column gap-1 align-items-end text-end small flex-shrink-0">
+<?php foreach ($donasi as $d) : ?>
+                    <a href="<?= $this->escapeHtmlAttr($d['url']) ?>" class="text-decoration-none text-nowrap" rel="noopener"><i class="bi bi-<?= $this->escapeHtmlAttr($d['ikon']) ?>" aria-hidden="true"></i> <?= $this->escapeHtml($d['teks']) ?></a>
+<?php endforeach ?>
+                </div>
+<?php endif ?>
             </div>
         </footer>
         <script src="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap', 'js/bootstrap.bundle.min.js', '/asset/bootstrap/js/bootstrap.bundle.min.js')) ?>"></script>

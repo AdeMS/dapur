@@ -540,3 +540,26 @@ a:hover {
         --dapur-container: 1320px;
     }
 }
+/* Catatan kaki: teks kiri boleh menyempit (dipotong "…"), tautan donasi tetap di kanan */
+.dapur-kaki-teks {
+    min-width: 0;
+}
+
+.dapur-kaki-teks > span {
+    min-width: 0;
+}
+
+.dapur-kaki-terpotong {
+    cursor: pointer;
+}
+
+.dapur-kaki-terpotong a {
+    pointer-events: none;
+}
+
+.dapur-kaki-popup {
+    --bs-popover-max-width: min(22rem, calc(100vw - 1.5rem));
+    --bs-popover-body-padding-x: .75rem;
+    --bs-popover-body-padding-y: .6rem;
+    font-size: .875rem;
+}

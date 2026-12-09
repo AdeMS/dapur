@@ -405,11 +405,21 @@ yang tampil di halaman, dibaca lewat helper `infoWebsite()`:
 ```php
 'aplikasi' => ['nama' => 'Uang AdeMS', 'tautan' => '/'],      // catatan kaki: "Uang AdeMS adalah bagian dari Tempat AdeMS"
 'tanda'    => '/asset/contoh/logo/1.0.0/tanda.png',            // gambar tanda; false = tanpa tanda
+'donasi'   => [                                                // tautan donasi di kanan catatan kaki
+    ['url' => 'https://paypal.me/contoh', 'teks' => 'Dukung lewat PayPal'],
+    ['url' => 'https://ko-fi.com/contoh', 'teks' => 'Dukung lewat Ko-fi'],
+],
 ```
 
 - **aplikasi**: bawaannya Dapur AdeMS dengan tautan ke repo GitHub. Tautan boleh dikosongkan (nama tanpa tautan).
 - **tanda**: gambar PNG atau SVG transparan; hanya bentuknya yang dipakai, warnanya mengikuti garis gambar tempatnya
   dipasang (mis. tanda AdeMS di gambar halaman masuk). Bawaannya `img/adems-tanda.png` milik inti.
+
+- **donasi**: tautan donasi kecil di sisi kanan catatan kaki, tersusun ke bawah sesuai urutan. Bawaannya TIDAK ADA,
+  karena Dapur dipasang untuk website Anda sendiri; isi hanya bila Anda ingin menerima donasi. Hanya alamat `https://`
+  yang diterima, teks bawaan "Dukung". Ikon diambil dari [Bootstrap Icons](https://icons.getbootstrap.com/) menurut
+  alamatnya (PayPal, Ko-fi, selain itu hati), atau tulis sendiri lewat `'ikon' => 'nama-ikon'`. Bila diisi di `config/autoload/*.php` inti, tautan berlaku juga untuk website lain di multi-website, kecuali
+  website itu mengisinya sendiri.
 
 Pengaturan ini disiapkan untuk modul kustomisasi website nanti (logo, gambar, dan nama yang bisa diatur dari dashboard).
 

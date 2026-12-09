@@ -59,7 +59,7 @@ menambahkan halaman Anda sendiri.
    composer setup-bootstrap
    ```
 
-   > **Lewat modul aset:** bila modul [adems/dapur-asset](https://github.com/AdeMS/dapur-asset) 1.1 ke atas
+   > **Lewat modul aset:** bila modul [adems/dapur-aset](https://github.com/AdeMS/dapur-aset) (dulu adems/dapur-asset) 1.1 ke atas
    > aktif lewat `config/modul.local.php`, semuanya dilayani lewat PHP. Modul aset aktif bila dicantumkan langsung,
    > atau bila terbawa modul lain yang dicantumkan di sana (Dashboard 2.9 ke atas sudah menyertakannya):
    >

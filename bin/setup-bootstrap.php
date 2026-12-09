@@ -4,7 +4,7 @@
  * Menyiapkan aset layout (dijalankan otomatis sesudah composer install/update):
  * Bootstrap, Bootstrap Icons, dan file inti Dapur di module/App/asset (CSS, JS, gambar).
  *
- * - Bila modul aset (adems/dapur-asset 1.1 ke atas) aktif lewat config/modul.local.php, baik tertulis langsung maupun
+ * - Bila modul aset (adems/dapur-aset, dulu adems/dapur-asset, 1.1 ke atas) aktif lewat config/modul.local.php, baik tertulis langsung maupun
  *   terbawa modul lain (mis. dashboard 2.9 ke atas yang menyertakan konfigurasi modul aset): semuanya dilayani lewat PHP
  *   (/asset/twbs/bootstrap/<versi>/..., /asset/adems/dapur/...), jadi salinan di public/asset tidak diperlukan dan
  *   dihapus.

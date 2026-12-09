@@ -17,7 +17,7 @@ namespace App\View\Helper;
  * Pengaturan di $config['website'] (website.php, atau ConfigProvider modul seperti Uang AdeMS):
  *
  *     'aplikasi' => ['nama' => 'Uang AdeMS', 'tautan' => '/'],  // nama di catatan kaki "... adalah bagian dari ..."
- *     'tanda'    => '/asset/contoh/logo/1.0.0/tanda.png',        // atau false untuk menyembunyikan tanda
+ *     'tanda'    => '/aset/contoh/logo/1.0.0/tanda.png',        // atau false untuk menyembunyikan tanda
  *     'donasi'   => [                                            // tautan donasi di kanan catatan kaki
  *         ['url' => 'https://paypal.me/contoh', 'teks' => 'Dukung lewat PayPal'],
  *         ['url' => 'https://ko-fi.com/contoh', 'teks' => 'Dukung lewat Ko-fi'],

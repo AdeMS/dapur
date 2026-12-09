@@ -2,23 +2,23 @@
 
 /**
  * Menyiapkan aset layout (dijalankan otomatis sesudah composer install/update):
- * Bootstrap, Bootstrap Icons, dan file inti Dapur di module/App/asset (CSS, JS, gambar).
+ * Bootstrap, Bootstrap Icons, dan file inti Dapur di module/App/aset (CSS, JS, gambar).
  *
  * - Bila modul aset (adems/dapur-aset, dulu adems/dapur-asset, 1.1 ke atas) aktif lewat config/modul.local.php, baik tertulis langsung maupun
  *   terbawa modul lain (mis. dashboard 2.9 ke atas yang menyertakan konfigurasi modul aset): semuanya dilayani lewat PHP
- *   (/asset/twbs/bootstrap/<versi>/..., /asset/adems/dapur/...), jadi salinan di public/asset tidak diperlukan dan
+ *   (/aset/twbs/bootstrap/<versi>/..., /aset/adems/dapur/...), jadi salinan di public/aset tidak diperlukan dan
  *   dihapus.
- * - Selain itu: vendor/twbs/bootstrap/dist dan vendor/twbs/bootstrap-icons/font disalin ke public/asset/bootstrap, dan
- *   module/App/asset ke public/asset/dapur. Penyalinan memakai PHP, jadi berjalan juga di Windows.
+ * - Selain itu: vendor/twbs/bootstrap/dist dan vendor/twbs/bootstrap-icons/font disalin ke public/aset/bootstrap, dan
+ *   module/App/aset ke public/aset/dapur. Penyalinan memakai PHP, jadi berjalan juga di Windows.
  */
 
 declare(strict_types=1);
 
 chdir(dirname(__DIR__));
 
-const TUJUAN      = 'public/asset/bootstrap';
-const INTI_ASAL   = 'module/App/asset';
-const INTI_TUJUAN = 'public/asset/dapur';
+const TUJUAN      = 'public/aset/bootstrap';
+const INTI_ASAL   = 'module/App/aset';
+const INTI_TUJUAN = 'public/aset/dapur';
 const MODUL_ASET  = 'AdeMS\\Dapur\\Asset\\ConfigProvider';
 const ASET_INTI   = 'AdeMS\\Dapur\\Asset\\AsetComposer::ASET_INTI';
 
@@ -130,9 +130,17 @@ try {
     // Modul aset 1.0 belum mengenal aset inti adems/dapur: file inti tetap disalin agar layout tidak kehilangan CSS-nya.
     $kenalInti = $aktif && defined(ASET_INTI);
 
+    // Salinan di public/asset (nama folder sebelum 2.17) tidak dipakai lagi: layout kini memakai /aset/....
+    if (is_dir('public/asset/bootstrap')) {
+        $hapus('public/asset/bootstrap');
+    }
+    if (is_dir('public/asset/dapur')) {
+        $hapusSalinan(INTI_ASAL, 'public/asset/dapur');
+    }
+
     if ($aktif) {
         $hapus(TUJUAN);
-        echo 'Bootstrap dilayani modul aset (/asset/twbs/bootstrap/...); salinan di ' . TUJUAN . ' tidak diperlukan.' . PHP_EOL;
+        echo 'Bootstrap dilayani modul aset (/aset/twbs/bootstrap/...); salinan di ' . TUJUAN . ' tidak diperlukan.' . PHP_EOL;
     } else {
         $hapus(TUJUAN);
         $salin('vendor/twbs/bootstrap/dist', TUJUAN);
@@ -142,7 +150,7 @@ try {
 
     if ($kenalInti) {
         $sisa = $hapusSalinan(INTI_ASAL, INTI_TUJUAN);
-        echo 'File inti dilayani modul aset (/asset/adems/dapur/...); salinan di ' . INTI_TUJUAN . ' tidak diperlukan.' . PHP_EOL;
+        echo 'File inti dilayani modul aset (/aset/adems/dapur/...); salinan di ' . INTI_TUJUAN . ' tidak diperlukan.' . PHP_EOL;
         if ($sisa > 0) {
             echo "  {$sisa} file di " . INTI_TUJUAN . ' bukan salinan file inti (atau sudah diubah), jadi dibiarkan.' . PHP_EOL;
         }

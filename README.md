@@ -939,6 +939,19 @@ yang lebih lengkap, misalnya query builder (`Laminas\Db\Sql\Sql`) atau `TableGat
 > error. Dapur AdeMS sudah menyediakan factory penggantinya di `module/App/src/Db/`, dan
 > `composer.json` mencegah laminas-component-installer menambahkannya secara otomatis.
 
+## Dukung Dapur AdeMS
+
+Dapur AdeMS dan modul-modulnya dikembangkan dan dirawat di waktu luang, gratis untuk dipakai dan
+dipelajari. Bila proyek ini bermanfaat bagi Anda, Anda bisa membantu biaya server, domain, dan
+waktu pengembangan lewat donasi:
+
+- Ko-fi: [ko-fi.com/tempatadems](https://ko-fi.com/tempatadems)
+- PayPal: [paypal.me/AdeMSaragih](https://paypal.me/AdeMSaragih)
+
+Bantuan lain juga sangat berarti: memberi bintang di GitHub, melaporkan bug atau mengusulkan fitur
+lewat [Issues](https://github.com/AdeMS/dapur/issues), dan mengenalkan Dapur AdeMS kepada teman
+yang sedang belajar Laminas Mezzio.
+
 ## Lisensi
 
 Dapur AdeMS dirilis di bawah lisensi [BSD 3-Clause](LICENSE.md).

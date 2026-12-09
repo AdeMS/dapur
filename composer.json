@@ -20,6 +20,16 @@
             "homepage": "https://www.adems.id"
         }
     ],
+    "funding": [
+        {
+            "type": "ko-fi",
+            "url": "https://ko-fi.com/tempatadems"
+        },
+        {
+            "type": "paypal",
+            "url": "https://paypal.me/AdeMSaragih"
+        }
+    ],
     "config": {
         "allow-plugins": {
             "laminas/laminas-component-installer": true,
@@ -91,7 +101,8 @@
         "setup-bootstrap-icons": "@setup-bootstrap"
     },
     "conflict": {
-        "adems/dapur-asset": "<1.1"
+        "adems/dapur-asset": "<1.1",
+        "adems/dapur-aset": "<1.1"
     },
     "require-dev": {
         "laminas/laminas-development-mode": "^3.15",

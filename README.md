@@ -52,35 +52,35 @@ menambahkan halaman Anda sendiri.
    composer install
    ```
 
-   Kedua cara di atas otomatis menyiapkan Bootstrap, Bootstrap Icons, dan file tampilan inti (`module/App/asset`)
+   Kedua cara di atas otomatis menyiapkan Bootstrap, Bootstrap Icons, dan file tampilan inti (`module/App/aset`)
    lewat skrip PHP `bin/setup-bootstrap.php` (berjalan juga di Windows). Jika perlu mengulanginya, jalankan:
 
    ```bash
    composer setup-bootstrap
    ```
 
-   > **Lewat modul aset:** bila modul [adems/dapur-aset](https://github.com/AdeMS/dapur-aset) (dulu adems/dapur-asset) 1.1 ke atas
+   > **Lewat modul aset:** bila modul [adems/dapur-aset](https://github.com/AdeMS/dapur-aset) (dulu adems/dapur-asset) 1.5 ke atas
    > aktif lewat `config/modul.local.php`, semuanya dilayani lewat PHP. Modul aset aktif bila dicantumkan langsung,
    > atau bila terbawa modul lain yang dicantumkan di sana (Dashboard 2.9 ke atas sudah menyertakannya):
    >
-   > - Bootstrap langsung dari paket Composer di `/asset/twbs/bootstrap/<versi>/...`, sehingga versinya bisa
+   > - Bootstrap langsung dari paket Composer di `/aset/twbs/bootstrap/<versi>/...`, sehingga versinya bisa
    >   dipilih per website di halaman **Aset** dashboard;
-   > - file tampilan inti dari folder `module/App/asset` di `/asset/adems/dapur/...?v=<waktu ubah file>`. Folder ini
-   >   dinyatakan sebagai aset `adems/dapur` di `composer.json` inti (`extra.dapur.asset`). Karena alamatnya ikut
+   > - file tampilan inti dari folder `module/App/aset` di `/aset/adems/dapur/...?v=<waktu ubah file>`. Folder ini
+   >   dinyatakan sebagai aset `adems/dapur` di `composer.json` inti (`extra.dapur.aset`). Karena alamatnya ikut
    >   berubah setiap kali filenya berubah, browser boleh menyimpannya lama, tetapi langsung mengambil file baru
    >   sesudah pembaruan.
    >
-   > Salinan di `public/asset` tidak diperlukan lagi dan dihapus oleh `composer setup-bootstrap` (di
-   > `public/asset/dapur` hanya file yang sama persis dengan aslinya; file lain dibiarkan). Alamat lama
-   > `/asset/bootstrap/...`, `/asset/dapur/...`, dan `/asset/adems/img/favicon.ico` tetap dilayani sampai Dapur 3.0.
-   > Tanpa modul itu, Bootstrap disalin ke `public/asset/bootstrap` dan `module/App/asset` ke `public/asset/dapur`
-   > seperti biasa. Ubahlah file di `module/App/asset`, bukan salinannya: salinan ditimpa setiap `composer update`.
+   > Salinan di `public/aset` tidak diperlukan lagi dan dihapus oleh `composer setup-bootstrap` (di
+   > `public/aset/dapur` hanya file yang sama persis dengan aslinya; file lain dibiarkan). Alamat lama
+   > `/aset/bootstrap/...`, `/aset/dapur/...`, dan `/aset/adems/img/favicon.ico` tetap dilayani sampai Dapur 3.0.
+   > Tanpa modul itu, Bootstrap disalin ke `public/aset/bootstrap` dan `module/App/aset` ke `public/aset/dapur`
+   > seperti biasa. Ubahlah file di `module/App/aset`, bukan salinannya: salinan ditimpa setiap `composer update`.
    > Kedua folder salinan itu diabaikan Git (`.gitignore`), jadi tidak muncul sebagai file baru di `git status`.
    >
-   > Folder `public/asset` sendiri selalu ada (berisi `.gitkeep`), walaupun kosong. Website mode folder domain buatan
+   > Folder `public/aset` sendiri selalu ada (berisi `.gitkeep`), walaupun kosong. Website mode folder domain buatan
    > `buat-website` ([adems/dapur-multiwebsite](https://github.com/AdeMS/dapur-multiwebsite)) punya symlink
-   > `public/asset` yang menunjuk ke folder ini; tanpa foldernya, symlink itu patah dan web server menolak semua alamat
-   > `/asset/...` di website tersebut. Bila modul aset aktif, symlink itu tidak diperlukan lagi dan boleh dihapus.
+   > `public/aset` yang menunjuk ke folder ini; tanpa foldernya, symlink itu patah dan web server menolak semua alamat
+   > `/aset/...` di website tersebut. Bila modul aset aktif, symlink itu tidak diperlukan lagi dan boleh dihapus.
 
 2. Jalankan server pengembangan:
 
@@ -138,10 +138,10 @@ dapur/
 │   │   └── config-cache.php         ← cache konfigurasi
 │   ├── database/                    ← file database SQLite (isinya tidak masuk Git)
 │   ├── log/error.log                ← log error (dibuat otomatis, tidak masuk Git)
-│   └── asset/, berkas/, upload/     ← data modul aset, berkas, dan foto lama (bila dipasang, tidak masuk Git)
+│   └── aset/, berkas/, upload/      ← data modul aset, berkas, dan foto lama (bila dipasang, tidak masuk Git)
 ├── module/
 │   └── App/                         ← modul bawaan Dapur AdeMS
-│       ├── asset/                   ← file tampilan inti (aset adems/dapur), di luar public/
+│       ├── aset/                    ← file tampilan inti (aset adems/dapur), di luar public/
 │       │   ├── css/style.css        ← tema warna dan gaya Dapur AdeMS
 │       │   ├── img/                 ← logo, gambar latar, dan favicon
 │       │   └── js/                  ← tema.js (pemilih tema) dan samping.js (menu samping)
@@ -157,9 +157,9 @@ dapur/
 │           └── layout/              ← layout::default
 └── public/                          ← document root web server
     ├── .htaccess                    ← aturan Apache (rewrite dan pengalihan ke HTTPS)
-    ├── asset/                       ← folder selalu ada (.gitkeep); isinya hanya bila modul aset tidak dipakai
+    ├── aset/                        ← folder selalu ada (.gitkeep); isinya hanya bila modul aset tidak dipakai
     │   ├── bootstrap/               ←   salinan Bootstrap dan Bootstrap Icons (disalin otomatis, tidak masuk Git)
-    │   └── dapur/                   ←   salinan module/App/asset (disalin otomatis, tidak masuk Git)
+    │   └── dapur/                   ←   salinan module/App/aset (disalin otomatis, tidak masuk Git)
     └── index.php                    ← pintu masuk aplikasi
 ```
 
@@ -283,7 +283,7 @@ composer dapur -- buat-website contoh.com --alias=www.contoh.com
 | `composer development-enable` | Menyalakan mode development (lihat bagian Mode Development) |
 | `composer development-disable` | Mematikan mode development |
 | `composer development-status` | Menampilkan apakah mode development sedang aktif |
-| `composer setup-bootstrap` | Menyiapkan ulang Bootstrap, Bootstrap Icons, dan file tampilan inti (disalin ke `public/asset`, atau dilayani modul aset bila aktif) |
+| `composer setup-bootstrap` | Menyiapkan ulang Bootstrap, Bootstrap Icons, dan file tampilan inti (disalin ke `public/aset`, atau dilayani modul aset bila aktif) |
 | `composer setup-bootstrap-icons` | Nama lama untuk `composer setup-bootstrap` |
 
 ## Membuat Halaman Home
@@ -325,7 +325,7 @@ Ikon di ujung kanan navbar membuka pilihan tema:
 | **Otomatis** | Mengikuti pengaturan terang/gelap di perangkat pengunjung (bawaan) |
 
 Pilihan pengunjung disimpan di browser (`localStorage`), sehingga tetap berlaku saat website
-dibuka kembali. Tema diterapkan oleh `module/App/asset/js/tema.js` sebelum halaman tampil,
+dibuka kembali. Tema diterapkan oleh `module/App/aset/js/tema.js` sebelum halaman tampil,
 jadi tidak ada kedipan warna saat halaman dimuat.
 
 Template Anda sebaiknya memakai kelas warna Bootstrap yang mengikuti tema, misalnya
@@ -389,9 +389,9 @@ Modul atau website bisa mengganti logo navbar dan menambahkan CSS atau JS sendir
 | `$this->inlineScript()` | JS di akhir halaman, sesudah Bootstrap |
 
 ```php
-<?php $this->placeholder('logo')->set('<img src="/asset/contoh/logo/1.0.0/logo.svg" alt="Contoh" height="40">') ?>
-<?php $this->headLink()->appendStylesheet('/asset/contoh/logo/1.0.0/gaya.css') ?>
-<?php $this->inlineScript()->appendFile('/asset/contoh/logo/1.0.0/skrip.js') ?>
+<?php $this->placeholder('logo')->set('<img src="/aset/contoh/logo/1.0.0/logo.svg" alt="Contoh" height="40">') ?>
+<?php $this->headLink()->appendStylesheet('/aset/contoh/logo/1.0.0/gaya.css') ?>
+<?php $this->inlineScript()->appendFile('/aset/contoh/logo/1.0.0/skrip.js') ?>
 ```
 
 Contohnya [Uang AdeMS](https://github.com/AdeMS/adems-uang), yang memakai logo, warna tema, dan navigasi bawahnya
@@ -404,7 +404,7 @@ yang tampil di halaman, dibaca lewat helper `infoWebsite()`:
 
 ```php
 'aplikasi' => ['nama' => 'Uang AdeMS', 'tautan' => '/'],      // catatan kaki: "Uang AdeMS adalah bagian dari Tempat AdeMS"
-'tanda'    => '/asset/contoh/logo/1.0.0/tanda.png',            // gambar tanda; false = tanpa tanda
+'tanda'    => '/aset/contoh/logo/1.0.0/tanda.png',            // gambar tanda; false = tanpa tanda
 'donasi'   => [                                                // tautan donasi di kanan catatan kaki
     ['url' => 'https://paypal.me/contoh', 'teks' => 'Dukung lewat PayPal'],
     ['url' => 'https://ko-fi.com/contoh', 'teks' => 'Dukung lewat Ko-fi'],
@@ -446,7 +446,7 @@ di atas item. Halaman tanpa item menu samping tampil seperti biasa tanpa panel d
 
 ### Mengubah warna tema
 
-Warna tema Dapur diatur dengan variabel CSS di `module/App/asset/css/style.css`, pada
+Warna tema Dapur diatur dengan variabel CSS di `module/App/aset/css/style.css`, pada
 bagian `[data-tema=dapur]` (mode terang) dan `[data-tema=dapur][data-bs-theme=dark]` (mode
 gelap):
 

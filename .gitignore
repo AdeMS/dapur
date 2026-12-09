@@ -25,6 +25,7 @@ composer.lock
 # Data unggahan dan buatan modul (per instalasi, ditulis web server): foto lama dapur-user, aset (dapur-asset),
 # berkas (dapur-berkas), dan email cara 'file' (dapur-email)
 /data/upload/
+/data/aset/
 /data/asset/
 /data/berkas/
 /data/email/
@@ -32,7 +33,9 @@ composer.lock
 # Mode development (dibuat oleh `composer development-enable`)
 /config/development.config.php
 
-# Salinan aset buatan `composer setup-bootstrap` (dari vendor/twbs dan module/App/asset); tidak dipakai bila modul aset
-# aktif. Folder public/asset sendiri tetap dilacak lewat .gitkeep.
+# Salinan aset buatan `composer setup-bootstrap` (dari vendor/twbs dan module/App/aset); tidak dipakai bila modul aset
+# aktif. Folder public/aset (dan public/asset, nama sebelum 2.17) tetap dilacak lewat .gitkeep.
+/public/aset/bootstrap/
+/public/aset/dapur/
 /public/asset/bootstrap/
 /public/asset/dapur/

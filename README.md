@@ -119,11 +119,14 @@ dapur/
 │   ├── cek-database.php             ← menguji koneksi database
 │   ├── clear-config-cache.php       ← menghapus cache konfigurasi
 │   ├── log-error.php                ← menampilkan log error
+│   ├── modul.php                    ← perintah modul dan contoh pengaturan (php dapur modul, php dapur contoh)
+│   ├── modul-uji.php                ← mencoba memuat konfigurasi sesudah daftar modul diubah
 │   └── setup-bootstrap.php          ← menyiapkan Bootstrap dan file inti untuk layout
 ├── config/
 │   ├── autoload/
 │   │   ├── cache.global.php         ← pengaturan cache
-│   │   └── database.local.php.dist  ← contoh pengaturan database
+│   │   ├── database.local.php.dist  ← contoh pengaturan database
+│   │   └── <modul>.local.php.dist   ← contoh pengaturan tiap modul terpasang (ditaruh otomatis, tidak masuk Git)
 │   ├── config.php                   ← daftar ConfigProvider yang digabungkan
 │   ├── container.php                ← membuat service container
 │   ├── development.config.php.dist  ← pengaturan mode development
@@ -150,6 +153,7 @@ dapur/
 │       │   ├── Db/                  ← factory koneksi database
 │       │   ├── Error/               ← log error dan kode kesalahan
 │       │   ├── Middleware/          ← DefaultHomeMiddleware (halaman bawaan)
+│       │   ├── Modul/               ← daftar modul terpasang, penyunting daftar modul, contoh pengaturan
 │       │   └── ConfigProvider.php
 │       └── templates/
 │           ├── dapur/               ← template halaman bawaan
@@ -206,7 +210,7 @@ Penamaan file di `config/autoload/` mengikuti kebiasaan Laminas:
 |---|---|---|
 | `*.global.php` | Pengaturan yang sama di semua instalasi, misalnya `cache.global.php` | Ya |
 | `*.local.php` | Pengaturan khusus satu instalasi: password database, alamat server, atau pengaturan pengembangan | Tidak |
-| `*.local.php.dist` | Contoh isi file `.local.php`. Salin, hapus akhiran `.dist`, lalu isi | Ya |
+| `*.local.php.dist` | Contoh isi file `.local.php`. Salin, hapus akhiran `.dist`, lalu isi | Milik inti: ya. Milik modul: tidak (ditaruh otomatis) |
 
 File `.local.php` dibaca setelah `.global.php`, sehingga pengaturan lokal selalu menang. Dengan cara
 ini rahasia seperti password tidak pernah ikut ter-commit, dan satu repo bisa dipasang di laptop,
@@ -245,6 +249,12 @@ Dokumentasi lebih lanjut:
 [Mezzio: konfigurasi](https://docs.mezzio.dev/mezzio/v3/features/container/config/) dan
 [laminas-config-aggregator](https://docs.laminas.dev/laminas-config-aggregator/).
 
+Contoh pengaturan **setiap modul yang terpasang** juga ada di folder ini, jadi Anda cukup mencari di satu tempat:
+`composer install` dan `composer update` menaruh berkas `.dist` dari tiap paket modul (misalnya
+`email.local.php.dist` dari adems/dapur-email) ke `config/autoload/`. Baris pertama salinan itu menyebut paket
+asalnya. Jangan mengubah salinan itu, karena ditulis ulang setiap paket diperbarui; salin dulu menjadi nama tanpa
+`.dist`. Lihat [Contoh pengaturan modul](#contoh-pengaturan-modul).
+
 ## Perintah Dapur
 
 ```bash
@@ -254,6 +264,10 @@ php dapur cek-database
 php dapur log-error           # kesalahan terakhir; lihat bagian Log Error
 php dapur pasang              # membuat/memperbarui tabel modul; lihat bagian Memasang tabel modul
 php dapur periksa             # memeriksa izin berkas/folder, PHP, database, dan kebutuhan modul
+php dapur modul daftar        # modul yang terpasang dan mana yang aktif; lihat bagian Mengaktifkan modul
+php dapur modul aktifkan email
+php dapur contoh              # menaruh contoh pengaturan modul (*.dist) di config/autoload
+php dapur aset daftar         # semua aset (gambar, CSS, JS) dan folder asalnya (dengan adems/dapur-aset)
 ```
 
 `php dapur periksa` (dengan adems/dapur-database 1.2) hanya membaca dan menampilkan masalah beserta perintah
@@ -285,6 +299,7 @@ composer dapur -- buat-website contoh.com --alias=www.contoh.com
 | `composer development-status` | Menampilkan apakah mode development sedang aktif |
 | `composer setup-bootstrap` | Menyiapkan ulang Bootstrap, Bootstrap Icons, dan file tampilan inti (disalin ke `public/aset`, atau dilayani modul aset bila aktif) |
 | `composer setup-bootstrap-icons` | Nama lama untuk `composer setup-bootstrap` |
+| `composer contoh` | Menaruh contoh pengaturan modul (`*.dist`) di `config/autoload` inti dan website (otomatis saat `composer install` dan `composer update`) |
 
 ## Membuat Halaman Home
 
@@ -397,6 +412,29 @@ Modul atau website bisa mengganti logo navbar dan menambahkan CSS atau JS sendir
 Contohnya [Uang AdeMS](https://github.com/AdeMS/adems-uang), yang memakai logo, warna tema, dan navigasi bawahnya
 sendiri.
 
+### Mencari berkas gambar, CSS, dan JS
+
+Berkas tampilan bawaan tidak dikumpulkan di satu folder: tiap bagian membawa miliknya sendiri, dan folder `data/aset/`
+hanya berisi yang diunggah lewat dashboard.
+
+| Milik | Folder |
+|---|---|
+| Inti Dapur (aset `adems/dapur`) | `module/App/aset/` |
+| Modul (misalnya aset `adems/kabel`) | folder `aset/` di paketnya, mis. `vendor/adems/kabel/aset/` |
+| Bootstrap dan Bootstrap Icons | `vendor/twbs/bootstrap/dist/`, `vendor/twbs/bootstrap-icons/font/` |
+| Unggahan dari dashboard | `data/aset/<vendor>/<aplikasi>/` |
+
+Daftarnya bisa dilihat di satu tempat, lengkap dengan folder tiap aset (dengan paket adems/dapur-aset):
+
+```bash
+php dapur aset daftar                # semua aset dan foldernya
+php dapur aset info adems/kabel      # satu aset: folder bawaan, folder unggahan, dan versinya
+```
+
+Halaman **Aset** di dashboard utama menampilkan daftar yang sama. Jangan mengubah berkas di dalam `vendor/`:
+perubahan itu hilang saat paket diperbarui. Cara mengganti berkas bawaan dijelaskan di README
+[adems/dapur-aset](https://github.com/AdeMS/dapur-aset#mengganti-berkas-bawaan).
+
 ### Identitas website: nama aplikasi dan tanda
 
 Dua pengaturan di `$config['website']` (di `config/website.php` website, atau ConfigProvider modul) mengatur identitas
@@ -417,7 +455,8 @@ yang tampil di halaman, dibaca lewat helper `infoWebsite()`:
 
 - **donasi**: tautan donasi kecil di sisi kanan catatan kaki, tersusun ke bawah sesuai urutan. Bawaannya TIDAK ADA,
   karena Dapur dipasang untuk website Anda sendiri; isi hanya bila Anda ingin menerima donasi. Hanya alamat `https://`
-  yang diterima, teks bawaan "Dukung". Ikon diambil dari [Bootstrap Icons](https://icons.getbootstrap.com/) menurut
+  yang diterima, teks bawaan "Dukung". Tautan dibuka di tab baru, supaya halaman yang sedang dipakai (isian form, peta)
+  tidak tertutup. Ikon diambil dari [Bootstrap Icons](https://icons.getbootstrap.com/) menurut
   alamatnya (PayPal, Ko-fi, selain itu hati), atau tulis sendiri lewat `'ikon' => 'nama-ikon'`. Bila diisi di `config/autoload/*.php` inti, tautan berlaku juga untuk website lain di multi-website, kecuali
   website itu mengisinya sendiri.
 
@@ -546,9 +585,46 @@ composer update
 
 ### Mengaktifkan modul
 
-Modul tambahan diaktifkan dengan mencantumkan ConfigProvider-nya di file
-`config/modul.local.php` (kecuali modul yang bekerja sendiri, seperti
-`adems/dapur-multiwebsite`). Buat file ini bila belum ada:
+Paket yang sudah terpasang belum tentu dipakai: modul baru bekerja setelah **diaktifkan**, yaitu ConfigProvider-nya
+dicantumkan di daftar modul (kecuali paket yang bekerja sendiri, seperti `adems/dapur-multiwebsite`). Ada dua daftar:
+
+| Daftar | Berlaku untuk | Berkas |
+|---|---|---|
+| Modul inti | inti dan **semua** website | `config/modul.local.php` |
+| Modul website (dengan paket multi-website) | satu website | `'modul'` di `config/website.php` website itu |
+
+Daftar itu bisa diatur dengan perintah, tanpa membuka berkasnya:
+
+```bash
+php dapur modul daftar                                  # modul terpasang dan mana yang aktif di inti
+php dapur modul daftar --website=contoh.com             # ... dan di satu website
+php dapur modul aktifkan email                          # aktif di inti
+php dapur modul aktifkan kabel --website=contoh.com     # aktif di satu website
+php dapur modul nonaktifkan kabel --website=contoh.com
+```
+
+`<modul>` adalah nama di kolom Modul pada `php dapur modul daftar` (nama paket tanpa vendor dan tanpa awalan
+`dapur-`), atau nama paketnya (`adems/dapur-email`). Paket yang punya lebih dari satu ConfigProvider ditandai `*`;
+pilih yang lain dengan `<modul>:<NamaKelas>`, misalnya `dashboard:DashboardUtamaConfigProvider`.
+
+Yang dikerjakan perintah `aktifkan` dan `nonaktifkan`:
+
+1. Menambah atau membuang satu baris di daftar modul. Isi lain berkas itu (komentar, urutan) tidak diubah. Berkas
+   `config/modul.local.php` dibuat bila belum ada.
+2. **Mencoba memuat** konfigurasi, pipeline, dan rute di proses terpisah. Bila gagal, berkas dikembalikan seperti
+   semula dan pesan kesalahannya ditampilkan, jadi salah mengaktifkan modul tidak membuat website berhenti. Uji ini
+   menangkap kesalahan saat memuat (kelas tidak ada, konfigurasi bertabrakan), bukan kesalahan yang baru muncul saat
+   sebuah halaman dibuka; karena itu buka juga websitenya sesudah mengaktifkan modul.
+3. Menaruh contoh pengaturan modul itu (lihat di bawah) dan menghapus cache konfigurasi.
+
+`nonaktifkan` menolak bila modul itu masih dibutuhkan modul lain yang aktif di tempat yang sama (menurut
+`composer.json` paketnya); tambahkan `--paksa` bila memang itu yang diinginkan. Berkas pengaturan (`*.local.php`) dan
+tabel modul yang dinonaktifkan tidak dihapus.
+
+Modul yang dikenali perintah ini adalah paket Composer yang punya `ConfigProvider.php` di folder kodenya; paket
+tidak perlu mendaftarkan apa pun. Modul buatan sendiri di folder `module/` dicantumkan dengan tangan.
+
+Bila ingin mengubahnya dengan tangan, bentuk `config/modul.local.php` seperti ini:
 
 ```php
 <?php
@@ -561,9 +637,32 @@ return [
 
 Modul dari file ini dimuat setelah modul bawaan `App` dan sebelum `config/autoload/`, sehingga
 pengaturan modul tetap bisa ditimpa lewat `config/autoload/*.php`. File ini tidak masuk Git,
-jadi daftar modul bisa berbeda di setiap instalasi tanpa mengubah `config/config.php`.
+jadi daftar modul bisa berbeda di setiap instalasi tanpa mengubah `config/config.php`. Setelah mengubah daftar modul
+dengan tangan, jalankan `composer clear-config-cache`.
 
-Setelah mengubah daftar modul, jalankan `composer clear-config-cache`.
+### Contoh pengaturan modul
+
+Banyak modul membawa contoh pengaturan, misalnya `email.local.php.dist` (server email) atau `ai.local.php.dist`.
+Supaya tidak perlu dicari di dalam `vendor/`, Dapur menaruh salinannya di folder pengaturan:
+
+| Tempat | Contoh yang ditaruh | Kapan |
+|---|---|---|
+| `config/autoload/` inti | semua modul yang terpasang | `composer install`, `composer update`, `php dapur contoh` |
+| `config/autoload/` sebuah website | modul yang aktif di website itu, beserta modul yang dibutuhkannya | saat modul diaktifkan untuk website itu, dan bersama inti |
+
+```bash
+php dapur contoh                         # inti
+php dapur contoh --website=contoh.com    # satu website
+php dapur contoh --semua                 # inti dan semua website
+php dapur contoh --semua --periksa       # hanya melaporkan, tidak menulis
+```
+
+Berkas berakhiran `.dist` **tidak dimuat**. Untuk memakainya, salin menjadi nama tanpa `.dist` di folder yang sama
+(misalnya `email.local.php`), lalu isi salinannya. Salinan `.dist` sendiri ditulis ulang setiap paketnya diperbarui
+dan dihapus bila modulnya tidak dipakai lagi; yang dikenali hanya berkas dengan baris penanda `[contoh-modul ...]`
+di awalnya, jadi berkas `.dist` lain dan berkas pengaturan Anda tidak pernah disentuh. Berkas pengaturan yang berisi
+kata sandi atau kunci perlu dibatasi izinnya seperti `database.local.php` (lihat
+[Keamanan password database](#keamanan-password-database)).
 
 ## Cache
 

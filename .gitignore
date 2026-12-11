@@ -7,9 +7,11 @@ composer.lock
 # Konfigurasi lokal (berisi password database, dll.)
 /config/autoload/local.php
 /config/autoload/*.local.php
-# Cadangan pengaturan lokal, mis. database.local.php.mariadb (contoh *.local.php.dist tetap dilacak)
+# Cadangan pengaturan lokal, mis. database.local.php.mariadb, dan contoh pengaturan modul (*.dist) yang ditaruh
+# "php dapur contoh" dari paket yang terpasang. Contoh milik inti sendiri tetap dilacak.
 /config/autoload/*.local.php.*
-!/config/autoload/*.local.php.dist
+/config/autoload/*.global.php.dist
+!/config/autoload/database.local.php.dist
 
 # Daftar modul tambahan per instalasi
 /config/modul.local.php

@@ -300,6 +300,7 @@ final class PerintahModul
         printf('Modul %s %s di %s.%s', $sebut, $aktifkan ? 'aktif' : 'tidak aktif lagi', $tempat, PHP_EOL);
         printf('  Daftar modul : %s%s%s', $s['berkas'], $ada ? '' : ' (baru dibuat)', PHP_EOL);
         $this->laporContoh($s, true);
+        $this->siapkanAset($s);
         $this->hapusCache($s);
 
         $w = $s['host'] === null ? '' : ' --website=' . $s['host'];
@@ -332,6 +333,31 @@ final class PerintahModul
         $kode = proc_close($proses);
 
         return $kode === 0 ? null : (trim((string) $galat) !== '' ? trim((string) $galat) : (trim((string) $keluar) !== '' ? trim((string) $keluar) : 'kode keluar ' . $kode));
+    }
+
+    /**
+     * Daftar modul inti menentukan apakah berkas tampilan dilayani modul aset atau dari salinan di public/aset, jadi
+     * sesudah daftar itu berubah salinannya disesuaikan (bin/setup-bootstrap.php). Kegagalannya tidak membatalkan
+     * perubahan modul; cukup dilaporkan.
+     *
+     * @param array{label: string, host: ?string, berkas: string, kunci: ?string, autoload: string, cache: string} $s
+     */
+    private function siapkanAset(array $s): void
+    {
+        $skrip = $this->folderInti . '/bin/setup-bootstrap.php';
+        if ($s['host'] !== null || ! is_file($skrip)) {
+            return;
+        }
+        $keluaran = [];
+        $kode     = 0;
+        exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($skrip) . ' 2>&1', $keluaran, $kode);
+        echo '  Berkas tampilan (public/aset):' . PHP_EOL;
+        foreach ($keluaran as $baris) {
+            echo '    ' . $baris . PHP_EOL;
+        }
+        if ($kode !== 0) {
+            echo '    Jalankan "composer setup-bootstrap" untuk mengulanginya.' . PHP_EOL;
+        }
     }
 
     /** @param array{label: string, host: ?string, berkas: string, kunci: ?string, autoload: string, cache: string} $s */

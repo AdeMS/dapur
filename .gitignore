@@ -36,7 +36,8 @@ composer.lock
 /config/development.config.php
 
 # Salinan aset buatan `composer setup-bootstrap` (dari vendor/twbs dan module/App/aset); tidak dipakai bila modul aset
-# aktif. Folder public/aset (dan public/asset, nama sebelum 2.17) tetap dilacak lewat .gitkeep.
+# aktif. Folder public/aset sengaja TIDAK dilacak: bila modul aset aktif folder itu tidak boleh ada, karena menutupi
+# halaman beralamat /aset. Folder public/asset (nama sebelum 2.17) tetap dilacak lewat .gitkeep.
 /public/aset/bootstrap/
 /public/aset/dapur/
 /public/asset/bootstrap/

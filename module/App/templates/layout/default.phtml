@@ -159,7 +159,7 @@ $donasi = method_exists($this->infoWebsite(), 'donasi') ? $this->infoWebsite()->
 <?php if ($donasi !== []) : ?>
                 <div class="d-flex flex-column gap-1 align-items-end text-end small flex-shrink-0 ps-3">
 <?php foreach ($donasi as $d) : ?>
-                    <a href="<?= $this->escapeHtmlAttr($d['url']) ?>" class="text-decoration-none text-nowrap" rel="noopener"><i class="bi bi-<?= $this->escapeHtmlAttr($d['ikon']) ?>" aria-hidden="true"></i> <?= $this->escapeHtml($d['teks']) ?></a>
+                    <a href="<?= $this->escapeHtmlAttr($d['url']) ?>" class="text-decoration-none text-nowrap" target="_blank" rel="noopener"><i class="bi bi-<?= $this->escapeHtmlAttr($d['ikon']) ?>" aria-hidden="true"></i> <?= $this->escapeHtml($d['teks']) ?></a>
 <?php endforeach ?>
                 </div>
 <?php endif ?>

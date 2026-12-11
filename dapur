@@ -9,6 +9,8 @@
  *   php dapur log-error [<kode>]
  *   php dapur pasang             (dengan paket adems/dapur-database)
  *   php dapur periksa            (dengan paket adems/dapur-database 1.2)
+ *   php dapur modul daftar       modul terpasang; aktifkan/nonaktifkan <modul>
+ *   php dapur contoh             menaruh contoh pengaturan modul (*.dist) di config/autoload
  *
  * Lewat Composer juga bisa, tetapi opsi hanya terbaca bila ditulis setelah `--`:
  *
@@ -64,6 +66,24 @@ switch ($perintah) {
         require 'bin/periksa.php';
         exit(0);
 
+    case 'modul':
+    case 'contoh':
+        exit((new App\Modul\PerintahModul(__DIR__))->jalankan($argumen));
+
+    case 'aset':
+        // Perintah milik paket aset (daftar, info, terbitkan, riwayat): argumen sesudah "aset" diteruskan apa adanya.
+        $folderAset = class_exists(Composer\InstalledVersions::class) && Composer\InstalledVersions::isInstalled('adems/dapur-aset')
+            ? Composer\InstalledVersions::getInstallPath('adems/dapur-aset')
+            : null;
+        if ($folderAset === null || ! is_file($folderAset . '/bin/perintah.php')) {
+            fwrite(STDERR, 'Perintah aset membutuhkan paket adems/dapur-aset 1.4 atau lebih baru.' . PHP_EOL);
+            exit(1);
+        }
+        $GLOBALS['_composer_autoload_path'] = __DIR__ . '/vendor/autoload.php';
+        $argv = array_merge(['dapur aset'], array_slice($argumen, 1));
+        require $folderAset . '/bin/perintah.php';
+        exit(0);
+
     case '':
         $kode = 0;
         break;
@@ -81,6 +101,10 @@ echo <<<BANTUAN
       log-error [<kode>] [--jumlah=10]
                                      Menampilkan kesalahan terakhir dari log error, atau satu
                                      kesalahan lengkap menurut kode di halaman error
+      modul daftar                   Modul yang terpasang dan mana yang aktif
+      modul aktifkan <modul>         Mengaktifkan modul (nonaktifkan: sebaliknya). Tanpa --website
+                                     berlaku di inti, yaitu untuk semua website
+      contoh [--semua] [--periksa]   Menaruh contoh pengaturan modul (*.dist) di config/autoload
 
     Dengan paket adems/dapur-database:
 
@@ -88,6 +112,11 @@ echo <<<BANTUAN
                                      Membuat dan memperbarui tabel database semua modul
       periksa [--semua] [--gagal]    Memeriksa izin berkas dan folder, PHP, database, dan kebutuhan
                                      modul agar website bisa berjalan (hanya membaca)
+
+    Dengan paket adems/dapur-aset:
+
+      aset daftar                    Semua aset (gambar, CSS, JS) dan folder asalnya
+      aset info <vendor/aplikasi>    Satu aset: sumber, folder, dan versinya
 
     Dengan paket adems/dapur-multiwebsite:
 

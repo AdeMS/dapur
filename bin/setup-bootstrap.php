@@ -10,6 +10,10 @@
  *   dihapus.
  * - Selain itu: vendor/twbs/bootstrap/dist dan vendor/twbs/bootstrap-icons/font disalin ke public/aset/bootstrap, dan
  *   module/App/aset ke public/aset/dapur. Penyalinan memakai PHP, jadi berjalan juga di Windows.
+ *
+ * Bila modul aset aktif, folder public/aset sendiri ikut dihapus begitu kosong. Web server menyajikan folder yang
+ * ada di public/ secara langsung, jadi folder bernama "aset" di sana menutupi halaman beralamat /aset (halaman Aset
+ * di dashboard, daftar aset milik modul): alamat itu dijawab 301 lalu 403, tidak pernah sampai ke Dapur.
  */
 
 declare(strict_types=1);
@@ -19,6 +23,7 @@ chdir(dirname(__DIR__));
 const TUJUAN      = 'public/aset/bootstrap';
 const INTI_ASAL   = 'module/App/aset';
 const INTI_TUJUAN = 'public/aset/dapur';
+const FOLDER_ASET = 'public/aset';
 const MODUL_ASET  = 'AdeMS\\Dapur\\Asset\\ConfigProvider';
 const ASET_INTI   = 'AdeMS\\Dapur\\Asset\\AsetComposer::ASET_INTI';
 
@@ -157,6 +162,23 @@ try {
     } else {
         $salin(INTI_ASAL, INTI_TUJUAN);
         echo 'File inti ' . INTI_ASAL . ' disalin ke ' . INTI_TUJUAN . '.' . PHP_EOL;
+    }
+
+    // Dengan modul aset, folder public/aset tidak boleh tersisa: ia menutupi halaman beralamat /aset (lihat di atas).
+    if ($aktif && $kenalInti && is_dir(FOLDER_ASET) && ! is_link(FOLDER_ASET)) {
+        $isi = array_values(array_diff(scandir(FOLDER_ASET) ?: [], ['.', '..']));
+        if ($isi === ['.gitkeep']) {
+            unlink(FOLDER_ASET . '/.gitkeep');
+            $isi = [];
+        }
+        if ($isi === []) {
+            rmdir(FOLDER_ASET);
+            echo 'Folder ' . FOLDER_ASET . ' kosong dan dihapus, supaya tidak menutupi halaman beralamat /aset.' . PHP_EOL;
+        } else {
+            echo 'PERHATIAN: folder ' . FOLDER_ASET . ' masih berisi ' . implode(', ', $isi) . '. Selama folder itu ada, web server' . PHP_EOL
+                . '  menyajikannya untuk alamat /aset, sehingga halaman beralamat /aset (mis. halaman Aset di dashboard)' . PHP_EOL
+                . '  tidak bisa dibuka. Pindahkan isinya (mis. menjadi aset lewat modul aset), lalu jalankan lagi perintah ini.' . PHP_EOL;
+        }
     }
 } catch (Throwable $e) {
     fwrite(STDERR, 'Gagal menyiapkan Bootstrap: ' . $e->getMessage() . PHP_EOL);

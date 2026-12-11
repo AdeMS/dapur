@@ -260,13 +260,19 @@ header .navbar-toggler span {
     margin: 0;
     padding: 0;
 }
+/* Warna tombol navigasi: gradasi dari warna tema (warna tautan) ke versi terangnya, jadi ikut tema website dan mode
+   terang/gelap. Modul bisa memberi warna sendiri lewat dua variabel ini, mis. warna utama ke warna aksennya. */
+:root {
+    --dapur-toggler-dari: var(--bs-link-color);
+    --dapur-toggler-ke: color-mix(in srgb, var(--bs-link-color) 45%, #fff);
+}
 /* Membuat tombol navigasi, menyusun menjadi 3 tumpuk balok dan memberi warna. */
 header .toggler-icon {
     display: block;
     position: absolute;
     height: 3px;
     width: 100%;
-    background: linear-gradient(263deg, rgba(0, 255, 0, 1) 0%, rgb(252,74,74,1) 100%);
+    background: linear-gradient(263deg, var(--dapur-toggler-dari) 0%, var(--dapur-toggler-ke) 100%);
     border-radius: 3px;
     opacity: 1;
     left: 0;

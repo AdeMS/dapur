@@ -77,10 +77,12 @@ menambahkan halaman Anda sendiri.
    > seperti biasa. Ubahlah file di `module/App/aset`, bukan salinannya: salinan ditimpa setiap `composer update`.
    > Kedua folder salinan itu diabaikan Git (`.gitignore`), jadi tidak muncul sebagai file baru di `git status`.
    >
-   > Folder `public/aset` sendiri selalu ada (berisi `.gitkeep`), walaupun kosong. Website mode folder domain buatan
-   > `buat-website` ([adems/dapur-multiwebsite](https://github.com/AdeMS/dapur-multiwebsite)) punya symlink
-   > `public/aset` yang menunjuk ke folder ini; tanpa foldernya, symlink itu patah dan web server menolak semua alamat
-   > `/aset/...` di website tersebut. Bila modul aset aktif, symlink itu tidak diperlukan lagi dan boleh dihapus.
+   > Bila modul aset aktif, folder `public/aset` sendiri ikut dihapus begitu kosong, dan itu disengaja. Web server
+   > menyajikan folder yang ada di `public/` secara langsung, jadi folder bernama `aset` di sana menutupi halaman
+   > beralamat `/aset` (halaman Aset di dashboard, daftar aset milik modul): alamat itu dijawab 301 lalu 403 dan tidak
+   > pernah sampai ke Dapur. Karena itu jangan menaruh berkas sendiri di `public/aset` bila memakai modul aset;
+   > `composer setup-bootstrap` memberi peringatan bila folder itu masih berisi. `php dapur modul aktifkan` dan
+   > `nonaktifkan` di inti menjalankan penyesuaian ini sendiri.
 
 2. Jalankan server pengembangan:
 
@@ -161,7 +163,7 @@ dapur/
 │           └── layout/              ← layout::default
 └── public/                          ← document root web server
     ├── .htaccess                    ← aturan Apache (rewrite dan pengalihan ke HTTPS)
-    ├── aset/                        ← folder selalu ada (.gitkeep); isinya hanya bila modul aset tidak dipakai
+    ├── aset/                        ← hanya ada bila modul aset tidak dipakai (salinan Bootstrap dan file inti)
     │   ├── bootstrap/               ←   salinan Bootstrap dan Bootstrap Icons (disalin otomatis, tidak masuk Git)
     │   └── dapur/                   ←   salinan module/App/aset (disalin otomatis, tidak masuk Git)
     └── index.php                    ← pintu masuk aplikasi

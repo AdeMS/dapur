@@ -34,7 +34,13 @@ final class Uang
         }
         $minus = str_starts_with($teks, '-');
 
-        return ($minus ? '-' : '') . $this->aktif->simbol($kode) . ($minus ? substr($teks, 1) : $teks);
+        return ($minus ? '-' : '') . $this->aktif->susun($minus ? substr($teks, 1) : $teks, $kode);
+    }
+
+    /** Simbol mata uang ini ditulis di kanan angka (mis. 672 Poin)? */
+    public function kanan(?string $kode = null): bool
+    {
+        return $this->aktif->kanan($kode);
     }
 
     public function simbol(?string $kode = null): string

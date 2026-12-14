@@ -437,6 +437,31 @@ Halaman **Aset** di dashboard utama menampilkan daftar yang sama. Jangan menguba
 perubahan itu hilang saat paket diperbarui. Cara mengganti berkas bawaan dijelaskan di README
 [adems/dapur-aset](https://github.com/AdeMS/dapur-aset#mengganti-berkas-bawaan).
 
+### Memotong gambar sebelum diunggah
+
+Layout inti memuat `potong.js`, yang menyediakan satu fungsi untuk semua modul: setelah pemakai memilih gambar atau
+mengambil foto, modul memanggilnya untuk membuka jendela **Potong Gambar** sebelum gambar dikirim ke server.
+
+```js
+const hasil = await window.dapurPotongGambar(file, { bingkai: 'persegi' }); // atau 'bebas'
+// hasil: File yang sudah dipotong, file asli (tombol "Pakai utuh"), atau null (Batal)
+```
+
+Di jendela itu pemakai bisa menggeser dan memperbesar gambar (cubit dua jari di layar sentuh), memutar, dan memilih
+bingkai **Persegi** atau **Bebas**. Pilihan lain: `judul` (judul jendela) dan `maks` (sisi terpanjang hasil, bawaan 2048
+piksel). Pemotongnya memakai [Cropper.js](https://github.com/fengyuanchen/cropperjs) (lisensi MIT) yang dibawa inti di
+`module/App/aset/vendor/cropperjs/` dan baru dimuat saat jendela pertama kali dibuka, jadi halaman lain tidak bertambah
+berat. Gambar yang tidak bisa dibaca browser dikembalikan utuh tanpa jendela.
+
+Modul sebaiknya tetap berjalan di inti lama yang belum punya fungsi ini:
+
+```js
+if (window.dapurPotongGambar) {
+    file = await window.dapurPotongGambar(file);
+    if (!file) { return; } // dibatalkan
+}
+```
+
 ### Identitas website: nama aplikasi dan tanda
 
 Dua pengaturan di `$config['website']` (di `config/website.php` website, atau ConfigProvider modul) mengatur identitas

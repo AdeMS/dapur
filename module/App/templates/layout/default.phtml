@@ -166,6 +166,10 @@ $donasi = method_exists($this->infoWebsite(), 'donasi') ? $this->infoWebsite()->
             </div>
         </footer>
         <script src="<?= $this->escapeHtmlAttr($aset('twbs/bootstrap', 'js/bootstrap.bundle.min.js', '/aset/bootstrap/js/bootstrap.bundle.min.js')) ?>"></script>
+        <?php // Pemotong gambar bersama (window.dapurPotongGambar); Cropper.js baru dimuat saat dipakai. ?>
+        <script src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'js/potong.js', '/aset/dapur/js/potong.js')) ?>"
+            data-cropper-js="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'vendor/cropperjs/cropper.min.js', '/aset/dapur/vendor/cropperjs/cropper.min.js')) ?>"
+            data-cropper-css="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'vendor/cropperjs/cropper.min.css', '/aset/dapur/vendor/cropperjs/cropper.min.css')) ?>"></script>
         <script>
         // Catatan kaki: bila ada baris yang terpotong, mengetuk teksnya (termasuk tautannya) membuka teks lengkap;
         // tautan tetap bisa dibuka dari dalam popup. Bila semua muat, tautan bekerja seperti biasa.

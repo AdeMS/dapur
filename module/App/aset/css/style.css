@@ -569,3 +569,10 @@ a:hover {
     --bs-popover-body-padding-y: .6rem;
     font-size: .875rem;
 }
+
+/* Tema terang dipilih di website sementara perangkatnya bertema gelap: tanpa aturan ini browser tetap menggambar isian
+   bawaannya (teks isian tanpa warna sendiri, ikon kalender, bilah gulir) untuk latar gelap, jadi putih di atas putih.
+   Tema gelap sudah diatur Bootstrap. */
+[data-bs-theme=light] {
+    color-scheme: light;
+}

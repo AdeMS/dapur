@@ -1089,9 +1089,8 @@ Dapur AdeMS dan modul-modulnya dikembangkan dan dirawat di waktu luang, gratis u
 dipelajari. Bila proyek ini bermanfaat bagi Anda, Anda bisa membantu biaya server, domain, dan
 waktu pengembangan lewat donasi:
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/F6Q12C3P6I)
-
-- Ko-fi: [ko-fi.com/tempatadems](https://ko-fi.com/tempatadems)
+- Trakteer: [trakteer.id/tempatadems](https://trakteer.id/tempatadems/tip)
+- GitHub Sponsors: [github.com/sponsors/AdeMS](https://github.com/sponsors/AdeMS)
 - PayPal: [paypal.me/AdeMSaragih](https://paypal.me/AdeMSaragih)
 
 Bantuan lain juga sangat berarti: memberi bintang di GitHub, melaporkan bug atau mengusulkan fitur

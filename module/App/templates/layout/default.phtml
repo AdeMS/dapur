@@ -1,5 +1,6 @@
 <?php
-$this->headTitle($this->infoWebsite()->judul())->setSeparator(' - ');
+// Judul di tab browser: "<judul website> - <judul halaman>". Judul halaman dipasang template halaman lewat headTitle().
+$this->headTitle()->prepend($this->infoWebsite()->judul())->setSeparator(' - ');
 $this->headMeta()->appendName('author', 'Ade M Saragih');
 
 // Placeholder yang diisi modul (berisi <li>):

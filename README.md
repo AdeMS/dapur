@@ -543,6 +543,14 @@ Nilainya berasal dari `$config['website']`, yang diisi oleh paket
 pengaturan tersebut, nilai bawaan yang dipakai. Nama tema harus sudah memiliki aturan warna di CSS
 (lihat [Mengubah warna tema](#mengubah-warna-tema)).
 
+Judul di tab browser tersusun dari judul website lalu judul halaman, misalnya "Dapur AdeMS - Beranda". Judul halaman dipasang di
+template halaman itu sendiri dengan view helper
+[HeadTitle](https://docs.laminas.dev/laminas-view/helpers/head-title/):
+
+```php
+$this->headTitle('Beranda');
+```
+
 ### Format rupiah dan tanggal
 
 Dua view helper menulis uang dan tanggal dengan cara penulisan Indonesia, agar semua modul seragam:

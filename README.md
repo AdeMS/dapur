@@ -462,6 +462,41 @@ if (window.dapurPotongGambar) {
 }
 ```
 
+### Memperbarui bagian halaman tanpa memuat ulang
+
+Layout inti memuat `bagian.js` (`window.dapurBagian`). Dengan skrip ini sebuah halaman bisa mengganti **satu bagiannya
+saja**, misalnya daftar beserta tab dan saringannya, tanpa memuat ulang seluruh halaman. Posisi gulir tidak hilang, dan
+kursor di kotak cari tetap di tempatnya.
+
+Caranya sengaja sederhana. Server tetap menyusun halaman lengkap seperti biasa, jadi handler dan template tidak perlu
+diubah. Skrip mengambil halaman itu di latar belakang, lalu hanya menukar elemen ber-`id` yang sama. Tautan dan form
+di dalam bagian itu yang menuju **alamat halaman yang sama** (hanya beda tab, saringan, urutan, atau nomor halaman)
+ditangani begitu, termasuk form `POST` yang dijawab server dengan pengalihan. Tautan ke halaman lain berjalan biasa.
+Alamat di browser ikut berubah, jadi tombol Kembali dan menyalin alamat tetap bekerja. Bila ada yang gagal, browser
+pindah halaman dengan cara biasa.
+
+```js
+const wadah = document.getElementById('daftarSaya');   // elemen ini harus punya id
+if (window.dapurBagian) {
+    window.dapurBagian.pasang(wadah, {
+        sebelum: () => true,              // boleh Promise; false membatalkan (mis. masih ada yang disimpan)
+        sesudah: (wadahBaru) => { /* pasang lagi pendengar pada isi yang baru */ },
+        gulir: '#kartuDaftar',            // dibawa ke atas layar sesudah pindah tab atau halaman
+    });
+}
+window.dapurBagian.muat('daftarSaya');    // memuat lagi bagian itu dari alamat sekarang
+```
+
+Yang perlu diingat saat memakainya:
+
+- Elemen `<script>` di dalam bagian tidak dijalankan lagi. Pendengar pada isi yang baru dipasang lewat `sesudah`.
+- Jendela (modal) dan skrip sebaiknya ditaruh di luar bagian, supaya tidak ikut terganti.
+- Sesudah form dikirim, pesan hasil (`.alert`) yang tidak terlihat karena halaman tidak digulir ke atas ditampilkan
+  melayang sebentar di bawah navbar.
+- Tautan atau form yang harus tetap memuat halaman penuh diberi atribut `data-bagian-lewati`. Form cari yang mencari
+  sambil diketik diberi `data-bagian-riwayat="ganti"` supaya tidak menumpuk riwayat browser.
+- Tanpa `window.dapurBagian` (inti lama), halaman harus tetap berjalan dengan memuat ulang seperti biasa.
+
 ### Identitas website: nama aplikasi dan tanda
 
 Dua pengaturan di `$config['website']` (di `config/website.php` website, atau ConfigProvider modul) mengatur identitas

@@ -576,3 +576,30 @@ a:hover {
 [data-bs-theme=light] {
     color-scheme: light;
 }
+
+/* Bagian halaman yang sedang diperbarui di tempat (js/bagian.js): diredupkan sebentar, tidak melompat. */
+[data-bagian] {
+    transition: opacity .15s ease;
+}
+
+.dapur-bagian-memuat {
+    opacity: .55;
+}
+
+/* Pesan hasil yang tidak terlihat karena halaman tidak digulir ke atas: melayang sebentar di bawah navbar. */
+.dapur-bagian-pesan {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1080;
+    width: max-content;
+    max-width: min(34rem, calc(100vw - 1.5rem));
+    margin: 0;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-bagian] {
+        transition: none;
+    }
+}

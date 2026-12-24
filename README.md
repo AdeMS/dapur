@@ -497,6 +497,24 @@ Yang perlu diingat saat memakainya:
   sambil diketik diberi `data-bagian-riwayat="ganti"` supaya tidak menumpuk riwayat browser.
 - Tanpa `window.dapurBagian` (inti lama), halaman harus tetap berjalan dengan memuat ulang seperti biasa.
 
+### Ikon keterangan (i)
+
+Penjelasan latar belakang sebuah isian form (mengapa, apa akibatnya, bagaimana disimpan) tidak ditulis di bawah isian,
+tetapi di balik ikon kecil (i) di samping labelnya, supaya form tetap ringkas. Layout inti memuat `keterangan.js`;
+modul cukup menulis tombolnya:
+
+```html
+<label class="form-label" for="nomor">Nomor kartu
+    <button type="button" class="dapur-keterangan" data-bs-content="Nomor lengkap disimpan terenkripsi." aria-label="Keterangan">
+        <i class="bi bi-info-circle" aria-hidden="true"></i></button></label>
+```
+
+Ketuk ikon membuka balon keterangan (popover Bootstrap); ketuk lagi, ketuk di luar, tekan Esc, atau tutup jendelanya
+untuk menyembunyikan. Teks dibaca sebagai teks biasa. Petunjuk yang menentukan isian benar (mis. "minimal 12 karakter",
+"tulis tanpa tanda minus") dan keterangan yang berubah menurut isian tetap ditulis terlihat di bawah isian.
+
+Di inti yang lebih lama dari 2.21 ikonnya tampil tetapi tidak membuka apa-apa.
+
 ### Identitas website: nama aplikasi dan tanda
 
 Dua pengaturan di `$config['website']` (di `config/website.php` website, atau ConfigProvider modul) mengatur identitas

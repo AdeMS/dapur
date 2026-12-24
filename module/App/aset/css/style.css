@@ -603,3 +603,36 @@ a:hover {
         transition: none;
     }
 }
+
+/* Ikon keterangan (i) bersama (keterangan.js): tombol kecil tanpa bingkai di samping label isian. */
+.dapur-keterangan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .1rem .2rem;
+    margin: -.1rem 0 -.1rem .15rem;
+    border: 0;
+    background: none;
+    color: var(--bs-secondary-color);
+    font-size: .95em;
+    line-height: 1;
+    vertical-align: baseline;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.dapur-keterangan:hover,
+.dapur-keterangan:focus-visible,
+.dapur-keterangan[aria-describedby] {
+    color: var(--bs-link-color);
+}
+.dapur-keterangan:focus-visible {
+    outline: 2px solid rgba(var(--bs-link-color-rgb), .5);
+    outline-offset: 1px;
+}
+.dapur-keterangan[hidden] {
+    display: none;
+}
+.dapur-keterangan-balon {
+    --bs-popover-max-width: min(20rem, calc(100vw - 2rem));
+    --bs-popover-font-size: .8125rem;
+}

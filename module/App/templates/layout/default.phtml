@@ -173,6 +173,8 @@ $donasi = method_exists($this->infoWebsite(), 'donasi') ? $this->infoWebsite()->
             data-cropper-css="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'vendor/cropperjs/cropper.min.css', '/aset/dapur/vendor/cropperjs/cropper.min.css')) ?>"></script>
         <?php // Memperbarui satu bagian halaman tanpa memuat ulang seluruhnya (window.dapurBagian), dipakai halaman modul. ?>
         <script src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'js/bagian.js', '/aset/dapur/js/bagian.js')) ?>"></script>
+        <?php // Ikon keterangan (i) bersama: penjelasan isian dibuka sebagai balon (window.dapurKeterangan). ?>
+        <script src="<?= $this->escapeHtmlAttr($aset('adems/dapur', 'js/keterangan.js', '/aset/dapur/js/keterangan.js')) ?>"></script>
         <script>
         // Catatan kaki: bila ada baris yang terpotong, mengetuk teksnya (termasuk tautannya) membuka teks lengkap;
         // tautan tetap bisa dibuka dari dalam popup. Bila semua muat, tautan bekerja seperti biasa.

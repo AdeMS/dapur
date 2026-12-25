@@ -5,6 +5,9 @@ declare(strict_types=1);
 // Mengubah direktori kerja saat ini ke direktori induk dari file ini
 chdir(dirname(__DIR__));
 
+// Mode pemeliharaan (php dapur pemeliharaan mulai): dicegat di sini, sebelum berkas paket mana pun dimuat
+(require 'module/App/src/Pemeliharaan/gerbang.php')('data/pemeliharaan.json');
+
 // Memuat autoloader dari Composer
 require 'vendor/autoload.php';
 

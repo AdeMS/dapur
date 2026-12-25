@@ -11,6 +11,7 @@
  *   php dapur periksa            (dengan paket adems/dapur-database 1.2)
  *   php dapur modul daftar       modul terpasang; aktifkan/nonaktifkan <modul>
  *   php dapur contoh             menaruh contoh pengaturan modul (*.dist) di config/autoload
+ *   php dapur pemeliharaan mulai|selesai|status   halaman "sedang diperbarui" selama pembaruan
  *
  * Lewat Composer juga bisa, tetapi opsi hanya terbaca bila ditulis setelah `--`:
  *
@@ -20,6 +21,11 @@
 declare(strict_types=1);
 
 chdir(__DIR__);
+
+// Mode pemeliharaan harus tetap bisa dinyalakan dan dimatikan walau paket sedang setengah terpasang.
+if (($argv[1] ?? '') === 'pemeliharaan') {
+    exit(require 'bin/pemeliharaan.php');
+}
 
 if (! is_file('vendor/autoload.php')) {
     fwrite(STDERR, 'Paket belum terpasang. Jalankan dulu: composer install' . PHP_EOL);
@@ -105,6 +111,9 @@ echo <<<BANTUAN
       modul aktifkan <modul>         Mengaktifkan modul (nonaktifkan: sebaliknya). Tanpa --website
                                      berlaku di inti, yaitu untuk semua website
       contoh [--semua] [--periksa]   Menaruh contoh pengaturan modul (*.dist) di config/autoload
+      pemeliharaan mulai|selesai|status
+                                     Halaman "sedang diperbarui" selama pembaruan; form yang sedang
+                                     dikirim ditahan lalu dilanjutkan (--website=, --pesan=, --menit=)
 
     Dengan paket adems/dapur-database:
 

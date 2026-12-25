@@ -32,6 +32,9 @@ composer.lock
 /data/berkas/
 /data/email/
 
+# Penanda mode pemeliharaan (dibuat `php dapur pemeliharaan mulai`)
+/data/pemeliharaan.json
+
 # Mode development (dibuat oleh `composer development-enable`)
 /config/development.config.php
 

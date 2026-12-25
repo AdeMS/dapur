@@ -270,6 +270,7 @@ php dapur modul daftar        # modul yang terpasang dan mana yang aktif; lihat 
 php dapur modul aktifkan email
 php dapur contoh              # menaruh contoh pengaturan modul (*.dist) di config/autoload
 php dapur aset daftar         # semua aset (gambar, CSS, JS) dan folder asalnya (dengan adems/dapur-aset)
+php dapur pemeliharaan mulai  # halaman "sedang diperbarui" selama pembaruan; lihat bagian Mode Pemeliharaan
 ```
 
 `php dapur periksa` (dengan adems/dapur-database 1.2) hanya membaca dan menampilkan masalah beserta perintah
@@ -903,6 +904,42 @@ detail kesalahan lewat template `error::error`.
 
 Dengan multi-website, mode development berlaku untuk inti dan semua website. Setelah mematikannya,
 hapus juga cache semua website dengan `php dapur clear-config-cache --semua`.
+
+## Mode Pemeliharaan
+
+Selama paket diperbarui (`composer update`, pindah versi lewat Git), ada saat berkas di `vendor/` baru setengah
+terganti. Permintaan yang masuk tepat pada saat itu bisa gagal. Mode pemeliharaan menutup celah itu:
+
+```bash
+php dapur pemeliharaan mulai      # nyalakan sebelum memperbarui
+composer update                   # ... pekerjaan pembaruan, hapus cache, php dapur pasang
+php dapur pemeliharaan selesai    # matikan sesudah semuanya siap
+php dapur pemeliharaan status
+```
+
+Selama menyala:
+
+- **Halaman yang dibuka** dijawab dengan halaman "Sedang diperbarui" (HTTP 503 dengan `Retry-After`, jadi mesin
+  pencari tahu ini sementara). Halaman itu memeriksa sendiri tiap beberapa detik dan membuka alamat yang tadi dituju
+  begitu pemeliharaan selesai.
+- **Form yang sedang dikirim** (POST) tidak ditolak, tetapi **ditahan** sampai pemeliharaan selesai lalu dilanjutkan
+  seperti biasa, supaya isian tidak hilang. Bila pemeliharaan lebih lama dari batas tahan (`--tahan=90` detik,
+  paling lama 300), pengirim diberi tahu bahwa isiannya belum tersimpan.
+- Permintaan dari skrip (fetch) dijawab JSON `{"pemeliharaan": true, "galat": "..."}`. Semua jawaban membawa header
+  `X-Dapur-Pemeliharaan: 1`.
+
+Opsi `mulai`: `--website=<domain>` (boleh berulang; tanpa opsi ini berlaku untuk inti dan semua website, alias website
+ikut), `--pesan="Kembali sekitar pukul 10.05"` (ditampilkan di halaman), `--menit=30` (penanda berhenti berlaku
+sendiri sesudah sekian menit, supaya website tidak terkunci bila `selesai` terlupa).
+
+Cara kerjanya: `mulai` menulis penanda `data/pemeliharaan.json` (diabaikan Git). `public/index.php` memeriksa penanda
+itu **sebelum** memuat autoloader Composer, lewat `module/App/src/Pemeliharaan/gerbang.php` yang tidak memakai pustaka
+apa pun. Karena itu gerbangnya tetap bekerja walau paket sedang diganti, dan perintah `pemeliharaan` sendiri juga jalan
+tanpa `vendor/`. Penanda yang rusak atau tidak terbaca dianggap "tidak sedang pemeliharaan".
+
+Yang tidak dicakup: perintah terminal dan tugas terjadwal (cron) tetap berjalan, dan halaman ini tidak bisa tampil bila
+web servernya sendiri mati. Instalasi yang `public/index.php`-nya sudah diubah sendiri perlu menambahkan baris
+pemanggil gerbang dari `public/index.php` versi ini.
 
 ## Log Error
 

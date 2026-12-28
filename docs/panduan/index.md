@@ -6,9 +6,11 @@ Panduan Dapur AdeMS ditulis untuk dibaca berurutan oleh yang baru mulai, dan unt
 
 - **[Memulai](memulai/index.md)**: dari komputer kosong sampai website berjalan dengan dashboard dan login. Delapan langkah pendek.
 
+- **[Manual tiap modul](../modul/index.md)**: untuk apa, cara memasang, cara memakai, dan pemecahan masalahnya.
+
 ## Yang sedang ditulis
 
-Bagian berikut menyusul. Sampai tersedia di sini, rujukannya adalah berkas README tiap modul di GitHub, yang tautannya ada di [daftar modul](../modul/index.md).
+Panduan lintas modul berikut menyusul. Sementara itu, tiap manual modul sudah memuat bagian untuk pemakai, pengelola, dan pembuat modul.
 
 - **Panduan pemakai**: memakai dashboard, mengatur akun, berkas, dan notifikasi.
 - **Panduan pengelola**: banyak website, peran dan izin, email, cadangan, dan pemecahan masalah.

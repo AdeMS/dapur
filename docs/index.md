@@ -17,6 +17,7 @@ Buka <http://localhost:8080/>, dan website pertama Anda sudah berjalan.
 - **[Memulai](panduan/memulai/index.md)**: tutorial berurutan dari memasang Dapur sampai login ke dashboard.
 - **[Daftar modul](modul/index.md)**: apa saja yang bisa ditambahkan, dan untuk apa.
 - **[Kode sumber di GitHub](https://github.com/AdeMS/dapur)**: semua modul di halaman ini terbuka dan berlisensi BSD-3-Clause.
+- **[Dukung Dapur AdeMS](dukung/index.md)**: Dapur gratis; dukungan Anda membantu biaya server dan waktu pengembangannya.
 
 ## Untuk siapa
 

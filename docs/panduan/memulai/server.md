@@ -92,10 +92,10 @@ Tiap baris bertanda centang, peringatan, atau silang. Yang bermasalah disertai p
 
 ## 6. Bila halaman menampilkan kesalahan
 
-Halaman error Dapur menampilkan sebuah kode, misalnya `57EBA21A`, bukan rincian kesalahannya. Rinciannya ada di log:
+Halaman error Dapur menampilkan sebuah kode, misalnya `A1B2C3D4`, bukan rincian kesalahannya. Rinciannya ada di log:
 
 ```bash
-php dapur log-error 57EBA21A
+php dapur log-error A1B2C3D4
 ```
 
 Tanpa kode, perintah itu menampilkan beberapa kesalahan terakhir. Dari dashboard, admin bisa melihat hal yang sama lewat ikon lonceng.

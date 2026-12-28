@@ -65,4 +65,4 @@ Contoh lengkapnya ada di [Dashboard dan login](../panduan/memulai/dashboard.md).
 
 ## Membuat modul sendiri
 
-Modul Dapur adalah modul Mezzio biasa: satu `ConfigProvider` ditambah kode dan templatnya. Contoh paling sederhana ada di [Halaman pertama](../panduan/memulai/halaman-pertama.md). Cara mendaftarkan tabel, halaman dashboard, izin, dan menu dijelaskan di README modul yang menyediakannya, dan akan dirangkum di panduan pengembang.
+Modul Dapur adalah modul Mezzio biasa: satu `ConfigProvider` ditambah kode dan templatnya. Contoh paling sederhana ada di [Halaman pertama](../panduan/memulai/halaman-pertama.md). Cara mendaftarkan tabel, halaman dashboard, izin, dan menu dirangkum di [Panduan pengembang](../panduan/pengembang/index.md).

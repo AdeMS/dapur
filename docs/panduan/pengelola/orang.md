@@ -49,6 +49,10 @@ Karena itu, atur [email](../../modul/email.md) lebih dulu sebelum mengundang ban
 
 Untuk karyawan yang keluar, nonaktifkan akunnya. Bila ia memakai email kantor sebagai email tambahan, Admin Super bisa melepas email itu dari akunnya.
 
+### Pengaman kedua untuk admin
+
+Akun admin sebaiknya memakai [verifikasi dua langkah](dua-langkah.md), dan website bisa mewajibkannya.
+
 ### Pengaman yang tidak bisa dilewati
 
 - Admin tidak bisa mengubah peran atau mencabut aksesnya sendiri.

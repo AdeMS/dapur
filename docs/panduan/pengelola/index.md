@@ -17,12 +17,13 @@ Di pemasangan kecil keduanya orang yang sama. Tiap halaman panduan ini menyebut 
 ## Isi panduan
 
 1. **[Orang dan hak akses](orang.md)**: peran, undangan, dan siapa boleh apa.
-2. **[Banyak website](website.md)**: melayani beberapa website dari satu pemasangan.
-3. **[Berkas pengaturan](pengaturan.md)**: di mana pengaturan ditulis dan cara menjaganya.
-4. **[Perawatan rutin](perawatan.md)**: memperbarui tanpa mengganggu pemakai, dan pemeriksaan berkala.
-5. **[Cadangan dan pemulihan](cadangan.md)**: apa yang perlu disalin dan cara mengembalikannya.
-6. **[Bila ada masalah](masalah.md)**: dari gejala ke sebab.
-7. **[Daftar periksa keamanan](keamanan.md)**: yang perlu dipastikan sebelum website dibuka untuk umum.
+2. **[Verifikasi dua langkah](dua-langkah.md)**: menyiapkan, mewajibkan, dan menolong yang terkunci.
+3. **[Banyak website](website.md)**: melayani beberapa website dari satu pemasangan.
+4. **[Berkas pengaturan](pengaturan.md)**: di mana pengaturan ditulis dan cara menjaganya.
+5. **[Perawatan rutin](perawatan.md)**: memperbarui tanpa mengganggu pemakai, dan pemeriksaan berkala.
+6. **[Cadangan dan pemulihan](cadangan.md)**: apa yang perlu disalin dan cara mengembalikannya.
+7. **[Bila ada masalah](masalah.md)**: dari gejala ke sebab.
+8. **[Daftar periksa keamanan](keamanan.md)**: yang perlu dipastikan sebelum website dibuka untuk umum.
 
 ## Tiga perintah yang paling sering dipakai
 

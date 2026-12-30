@@ -27,6 +27,10 @@ Di bawah isian ada kotak **Ingat saya di perangkat ini**:
 
 Centang hanya di perangkat milik Anda sendiri. Jangan di komputer yang dipakai bersama.
 
+## Bila diminta kode
+
+Akun yang memakai [verifikasi dua langkah](dua-langkah.md) diminta satu hal lagi sesudah kata sandi: kode enam angka dari aplikasi autentikator di HP. Bila HP tidak ada, pakai salah satu kode cadangan.
+
 ## Salah kata sandi berkali-kali
 
 Sesudah beberapa kali gagal, halaman masuk menahan percobaan berikutnya untuk sementara. Ini melindungi akun Anda dari orang yang menebak-nebak. Tunggu beberapa menit, lalu coba lagi.

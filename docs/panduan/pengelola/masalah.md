@@ -58,6 +58,8 @@ Bila `periksa` bersih, lihat log kesalahan milik web server atau PHP. Letaknya b
 | Ditolak walau kata sandi benar | Akun dinonaktifkan, tidak punya akses ke website itu, atau terkena batasan domain email |
 | Masuk berhasil lalu kembali ke halaman masuk | Folder session tidak bisa ditulis web server: `php dapur periksa` |
 | Terus-menerus diminta masuk | Website dibuka lewat `http`, padahal cookie hanya dikirim lewat `https` |
+| Kode verifikasi selalu ditolak | Jam HP atau jam server meleset. Lihat [Verifikasi dua langkah](dua-langkah.md) |
+| Kehilangan HP dan kode cadangan | Admin Super mengatur ulang dari menu User, atau `php vendor/bin/dapur-user atur-ulang-dua-langkah <email>` |
 | Semua admin terkunci | `php vendor/bin/dapur-user buat-admin <email>` dari terminal |
 
 Akses seseorang bisa dilihat dengan `php vendor/bin/dapur-user daftar-akses <email>`.

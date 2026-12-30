@@ -90,6 +90,6 @@ Urutan di server baru:
 
 ## Kunci yang tidak boleh hilang
 
-Sebagian data disimpan terenkripsi, misalnya sambungan ke layanan luar. Kuncinya ada di berkas pengaturan modul itu. Database tanpa kuncinya berarti data itu tidak bisa dibaca lagi, dan tiap orang harus menyambungkan ulang.
+Sebagian data disimpan terenkripsi, misalnya sambungan ke layanan luar dan rahasia verifikasi dua langkah. Kuncinya ada di berkas pengaturan modul itu. Database tanpa kuncinya berarti data itu tidak bisa dibaca lagi, dan tiap orang harus menyambungkan ulang.
 
 Simpan salinan berkas pengaturan di tempat yang terpisah dari cadangan database. Dengan begitu, orang yang mendapatkan salah satunya belum mendapatkan semuanya.

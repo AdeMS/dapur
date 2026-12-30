@@ -67,6 +67,7 @@ Cache itu menyimpan hasil gabungan semua pengaturan, termasuk kata sandi databas
 | Database | `database.local.php.dist` | [Database](../memulai/database.md) |
 | Email keluar | `email.local.php.dist` | [Email](../../modul/email.md) |
 | Zona waktu, alamat website, domain email | `user.local.php.dist` | [User](../../modul/user.md) |
+| Verifikasi dua langkah | `keamanan.local.php.dist` | [Verifikasi dua langkah](dua-langkah.md) |
 | Alamat dashboard | `dashboard.local.php.dist` | [Dashboard](../../modul/dashboard.md) |
 | Kuota dan lokasi berkas | `berkas.local.php.dist` | [Berkas](../../modul/berkas.md) |
 | Sambungan Google | `google.local.php.dist` | [Google](../../modul/google.md) |

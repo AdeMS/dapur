@@ -44,6 +44,7 @@ Semua yang bisa Anda ubah ada di sini, terbagi dalam tab:
 |---|---|
 | **Akun Saya** | Nama, email, dan kata sandi |
 | **Profil** | Foto, status, dan Tentang saya |
+| **Keamanan** | Verifikasi dua langkah, bila sudah disiapkan pengelola |
 | **Aktivitas** | Perubahan pada akun Anda, dan yang Anda lakukan pada akun lain |
 | **Riwayat masuk** | Kapan dan dari perangkat apa akun Anda dipakai masuk |
 | **Perangkat diingat** | Perangkat yang tidak perlu masuk ulang, dengan tombol Lupakan |
@@ -51,6 +52,12 @@ Semua yang bisa Anda ubah ada di sini, terbagi dalam tab:
 
 > [!TIP]
 > Buka tab Riwayat masuk sesekali. Bila ada perangkat atau waktu yang tidak Anda kenali, segera ganti kata sandi. Mengganti kata sandi mengeluarkan semua perangkat lain.
+
+### Verifikasi dua langkah
+
+Di tab **Keamanan**, Anda bisa menambah syarat kedua saat masuk: kode enam angka dari aplikasi autentikator di HP. Saat mengaktifkan Anda mendapat 10 kode cadangan sekali pakai, untuk keadaan HP tidak ada.
+
+Langkah demi langkahnya ada di [panduan pemakai](../panduan/pemakai/dua-langkah.md).
 
 ### Foto profil
 
@@ -112,6 +119,12 @@ Admin Super melihat **semua akun**, termasuk yang hanya punya akses ke satu webs
 - mengundang orang langsung sebagai admin sebuah website;
 - melepas email tambahan dari sebuah akun, misalnya email kantor karyawan yang sudah keluar.
 
+### Mengatur ulang verifikasi dua langkah
+
+Orang yang kehilangan HP dan kode cadangannya tidak bisa masuk. Admin Super, di dashboard utama, bisa mengatur ulang lewat menu titik tiga pada akun itu. Pastikan dulu bahwa yang meminta memang pemilik akunnya.
+
+Akun yang sudah mengaktifkan diberi tanda perisai di daftar user.
+
 ### Membatasi domain email
 
 Website bisa mewajibkan email dengan domain tertentu, misalnya website kantor yang hanya menerima email kantor. Tulis di `config/autoload/` milik website itu:
@@ -136,6 +149,7 @@ vendor/bin/dapur-user cabut-akses <email>
 vendor/bin/dapur-user daftar-email <email>
 vendor/bin/dapur-user tambah-email <email> <baru>   # tanpa tautan konfirmasi
 vendor/bin/dapur-user gabung-akun <tetap> <tutup>
+vendor/bin/dapur-user atur-ulang-dua-langkah <email>   # untuk yang kehilangan HP dan kode cadangan
 ```
 
 Tambahkan `--website=<domain>` untuk website tertentu.
@@ -152,6 +166,10 @@ Contoh lengkap ada di `config/autoload/user.local.php.dist`.
 | `zona_waktu` | zona waktu PHP | Zona waktu tampilan, misalnya `Asia/Jakarta` |
 | `alamat_website` | dari permintaan | Alamat untuk tautan di email |
 | `domain_email` | semua | Domain email yang diterima di website itu |
+| `dua_langkah` | `pilihan` | Siapa yang wajib memakai verifikasi dua langkah: `pilihan`, `admin`, atau `semua` |
+| `kunci_dua_langkah` | tidak ada | Kunci enkripsi verifikasi dua langkah. Ditulis di `keamanan.local.php`, bukan di `user.local.php` |
+
+Cara menyiapkan dan mewajibkan verifikasi dua langkah ada di [panduan pengelola](../panduan/pengelola/dua-langkah.md).
 
 ### Yang dicatat
 
@@ -162,6 +180,7 @@ Contoh lengkap ada di `config/autoload/user.local.php.dist`.
 
 - Kata sandi disimpan sebagai sidik bcrypt, tidak pernah apa adanya.
 - Login gagal berulang ditahan sementara.
+- Verifikasi dua langkah dengan kode dari aplikasi autentikator. Rahasianya disimpan terenkripsi.
 - Cookie login hanya dikirim lewat HTTPS dan tidak bisa dibaca skrip halaman.
 - Tautan di email (undangan, lupa kata sandi, konfirmasi) sekali pakai dan berbatas waktu.
 - Mengganti kata sandi atau menonaktifkan akun mengakhiri semua sesi dan perangkat diingat.
@@ -174,6 +193,8 @@ Contoh lengkap ada di `config/autoload/user.local.php.dist`.
 | "Website ini hanya menerima email @..." | Website membatasi domain email. Masuk dengan email berdomain itu, atau tambahkan ke akun Anda |
 | Undangan tidak sampai | Periksa folder spam. Admin bisa mengirim ulang. Pengelola menguji pengiriman dengan `vendor/bin/dapur-email uji <alamat>` |
 | Tautan "tidak berlaku" | Sudah dipakai atau sudah lewat waktunya. Minta tautan baru |
+| Kode verifikasi selalu ditolak | Jam HP meleset; nyalakan jam otomatis. Bila banyak orang mengalaminya, periksa jam server |
+| Kehilangan HP dan kode cadangan | Admin Super mengatur ulang dari menu User, atau dari terminal |
 | Admin lupa kata sandi dan email belum diatur | Dari terminal: `vendor/bin/dapur-user ganti-sandi <email>` |
 
 Rujukan lengkap: [README adems/dapur-user](https://github.com/AdeMS/dapur-user#readme).

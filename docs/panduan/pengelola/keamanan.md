@@ -29,6 +29,7 @@ php dapur periksa --semua
 ## Akun
 
 - **Admin Super sesedikit mungkin.** Untuk pekerjaan sehari-hari, pakai akun dengan peran yang secukupnya.
+- **Admin memakai verifikasi dua langkah**, dan salinan kuncinya tersimpan di luar server. Lihat [Verifikasi dua langkah](dua-langkah.md).
 - **Tidak ada akun bersama.** Satu orang satu akun, supaya riwayat menunjukkan siapa yang melakukan apa.
 - **Akun orang yang sudah pergi dinonaktifkan.**
 - **Email keluar berfungsi**, supaya undangan dan lupa kata sandi tidak perlu lewat kata sandi sementara.
@@ -48,6 +49,7 @@ Supaya jelas mana yang tinggal Anda jaga dan mana yang sudah terpasang:
 |---|---|
 | Kata sandi | Disimpan sebagai hash, tidak bisa dibaca kembali |
 | Percobaan masuk | Dibatasi sesudah beberapa kali gagal |
+| Langkah kedua | Kode dari aplikasi autentikator, bila disiapkan. Rahasianya disimpan terenkripsi |
 | Form | Tiap form membawa token, sehingga website lain tidak bisa mengirimnya atas nama pemakai (CSRF) |
 | Cookie login | Hanya lewat `https`, tidak terbaca skrip halaman |
 | Tautan email | Sekali pakai dan berbatas waktu |

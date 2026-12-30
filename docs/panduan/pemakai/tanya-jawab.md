@@ -11,6 +11,12 @@ Tiap tautan punya masa berlaku dan hanya bisa dipakai sekali. Undangan berlaku 4
 **Halaman masuk menolak padahal kata sandi benar.**
 Beberapa kemungkinan: percobaan ditahan sementara karena terlalu banyak gagal, akun dinonaktifkan admin, atau website itu hanya menerima email dengan domain tertentu. Pesan di halaman biasanya menyebut yang mana.
 
+**Kode dari aplikasi autentikator selalu ditolak.**
+Biasanya jam HP meleset. Nyalakan jam otomatis di HP, lalu coba lagi. Rinciannya ada di [Verifikasi dua langkah](dua-langkah.md).
+
+**HP saya hilang, padahal akun memakai verifikasi dua langkah.**
+Pakai salah satu kode cadangan. Bila kode cadangan juga tidak ada, hubungi admin untuk mengatur ulang.
+
 **Saya tiba-tiba dikeluarkan.**
 Tanpa centang "Ingat saya", Anda keluar sesudah satu jam tanpa kegiatan. Anda juga dikeluarkan bila kata sandi diganti dari perangkat lain.
 

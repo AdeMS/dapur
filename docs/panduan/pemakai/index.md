@@ -9,8 +9,9 @@ Yang dijelaskan di sini berlaku di semua website Dapur, apa pun aplikasinya. Hal
 1. **[Masuk untuk pertama kali](masuk.md)**: menerima undangan, membuat kata sandi, masuk, dan keluar.
 2. **[Mengenal dashboard](dashboard.md)**: menu, beranda, lonceng notifikasi, dan tema.
 3. **[Akun dan privasi](akun.md)**: nama, foto, email, kata sandi, dan menjaga akun tetap aman.
-4. **[Bekerja bersama](bersama.md)**: berkas, berbagi, dan organisasi.
-5. **[Tanya jawab](tanya-jawab.md)**: hal yang paling sering ditanyakan.
+4. **[Verifikasi dua langkah](dua-langkah.md)**: kode dari HP sebagai pengaman kedua sesudah kata sandi.
+5. **[Bekerja bersama](bersama.md)**: berkas, berbagi, dan organisasi.
+6. **[Tanya jawab](tanya-jawab.md)**: hal yang paling sering ditanyakan.
 
 ## Sebelum mulai
 

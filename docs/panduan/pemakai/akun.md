@@ -11,6 +11,7 @@ Semua yang menyangkut akun Anda ada di dua tempat, keduanya di lingkaran akun ka
 |---|---|
 | **Akun Saya** | Nama, email, dan kata sandi |
 | **Profil** | Foto, status, dan Tentang saya |
+| **Keamanan** | Verifikasi dua langkah, bila disiapkan pengelola |
 | **Aktivitas** | Perubahan pada akun Anda |
 | **Riwayat masuk** | Kapan dan dari perangkat apa akun dipakai masuk |
 | **Perangkat diingat** | Perangkat yang tidak perlu masuk ulang |
@@ -64,6 +65,10 @@ Luangkan waktu sesekali untuk dua tab ini:
 - **Riwayat masuk** mencatat tiap kali akun dipakai masuk, termasuk percobaan yang gagal. Bila ada waktu atau perangkat yang tidak Anda kenali, segera ganti kata sandi.
 - **Perangkat diingat** menampilkan perangkat yang dicentang "Ingat saya". Tekan **Lupakan** untuk perangkat yang sudah tidak Anda pakai, atau **Lupakan semua**.
 
+## Pengaman kedua
+
+Kata sandi yang kuat pun bisa bocor. Di tab **Keamanan** Anda bisa menambah syarat kedua saat masuk: kode enam angka dari aplikasi di HP. Caranya dijelaskan di [Verifikasi dua langkah](dua-langkah.md).
+
 ## Privasi
 
 Di tab Pengaturan ada sakelar yang mengatur apakah nama Anda boleh terlihat oleh sesama penerima saat sesuatu dibagikan kepada beberapa orang. Bawaannya mati: orang lain hanya melihat jumlah penerima, bukan siapa saja.
@@ -79,4 +84,4 @@ Email, akses, dan data akun kedua pindah ke akun Anda. Bila keduanya punya akses
 
 Rincian lengkap ada di [manual User](../../modul/user.md).
 
-Selanjutnya: [Bekerja bersama](bersama.md).
+Selanjutnya: [Verifikasi dua langkah](dua-langkah.md).
